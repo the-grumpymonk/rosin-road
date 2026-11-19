@@ -1,0 +1,1209 @@
+<title>Rosin Road</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Grandstander:wght@600;800;900&display=swap">
+<style>
+/* Layout: an ebony fingerboard band on top, one play column on staff paper below; the map is a winding string of rosin stones. */
+:root{
+  --paper:#EAF1EE; --paper-2:#DCE7E2; --card:#FBFDFC; --card-edge:#C6D6CF;
+  --ink:#1D1916; --ink-2:#4F5D58; --ink-3:#7A8984;
+  --staffline:#C4D3CD;
+  --spruce:#1F6A50; --spruce-2:#2E8766; --on-spruce:#FFFFFF;
+  --maple:#B86A1F; --maple-2:#D98C3A; --maple-3:#F0B66E;
+  --rosin:#E9A920; --rosin-2:#F7CF63; --rosin-ink:#3A2600; --rosin-edge:#A8740B;
+  --ebony:#1E1A18; --ebony-2:#2E2925; --on-ebony:#F2EDE6; --on-ebony-2:#B9AFA4;
+  --string:#D8D3CC; --nut:#EFE6D2; --bridge:#E7C98F;
+  --tape-1:#E5484D; --tape-2:#2F80D6; --tape-3:#2FA36B; --tape-low:#F2B705;
+  --good:#23885A; --good-bg:#DDF3E7; --oops:#C2661A; --oops-bg:#FCEBD9;
+  --blush:#F59A8C; --white:#FFFFFF; --stone:#B7C3BE; --stone-ink:#5D6B66;
+  --shadow:rgba(30,26,22,.16); --scrim:rgba(20,26,24,.55);
+  --hair:#F4EEDF; --pernambuco:#7A3B1A;
+  --font-display:"Grandstander","Comic Neue","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Verdana",system-ui,sans-serif;
+  --r-s:10px; --r-m:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#121816; --paper-2:#1A2320; --card:#1E2926; --card-edge:#33443F;
+  --ink:#EEF3F0; --ink-2:#AFC0BA; --ink-3:#7F918B;
+  --staffline:#2E3D38;
+  --spruce:#4DB88D; --spruce-2:#6CCFA6; --on-spruce:#0C1512;
+  --maple:#E59A4E; --maple-2:#F0B26E; --maple-3:#7A4A1E;
+  --rosin:#F2BC3E; --rosin-2:#F9D677; --rosin-ink:#2B1C00; --rosin-edge:#B58113;
+  --ebony:#0C0A09; --ebony-2:#1C1816; --on-ebony:#F2EDE6; --on-ebony-2:#A89E93;
+  --string:#CFC9C1; --nut:#E3D8C0; --bridge:#D9B877;
+  --tape-1:#F0625F; --tape-2:#4D9BEA; --tape-3:#45BE84; --tape-low:#F5C431;
+  --good:#5AD39A; --good-bg:#183327; --oops:#F2A35E; --oops-bg:#3A2614;
+  --blush:#E7837A; --white:#FFFFFF; --stone:#3A4743; --stone-ink:#97A8A2;
+  --shadow:rgba(0,0,0,.45); --scrim:rgba(0,0,0,.65);
+  --hair:#E9E1CE; --pernambuco:#A55A2E;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121816; --paper-2:#1A2320; --card:#1E2926; --card-edge:#33443F;
+  --ink:#EEF3F0; --ink-2:#AFC0BA; --ink-3:#7F918B;
+  --staffline:#2E3D38;
+  --spruce:#4DB88D; --spruce-2:#6CCFA6; --on-spruce:#0C1512;
+  --maple:#E59A4E; --maple-2:#F0B26E; --maple-3:#7A4A1E;
+  --rosin:#F2BC3E; --rosin-2:#F9D677; --rosin-ink:#2B1C00; --rosin-edge:#B58113;
+  --ebony:#0C0A09; --ebony-2:#1C1816; --on-ebony:#F2EDE6; --on-ebony-2:#A89E93;
+  --string:#CFC9C1; --nut:#E3D8C0; --bridge:#D9B877;
+  --tape-1:#F0625F; --tape-2:#4D9BEA; --tape-3:#45BE84; --tape-low:#F5C431;
+  --good:#5AD39A; --good-bg:#183327; --oops:#F2A35E; --oops-bg:#3A2614;
+  --blush:#E7837A; --white:#FFFFFF; --stone:#3A4743; --stone-ink:#97A8A2;
+  --shadow:rgba(0,0,0,.45); --scrim:rgba(0,0,0,.65);
+  --hair:#E9E1CE; --pernambuco:#A55A2E;
+  color-scheme:dark}
+
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tape-2);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+.disp{font-family:var(--font-display);letter-spacing:.005em}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.1}
+p{margin:0}
+.app{min-height:100%;display:flex;flex-direction:column;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 30px,var(--staffline) 30px 31px,transparent 31px 38px,var(--staffline) 38px 39px,transparent 39px 46px,var(--staffline) 46px 47px,transparent 47px 54px,var(--staffline) 54px 55px,transparent 55px 62px,var(--staffline) 62px 63px,transparent 63px 120px);
+  background-attachment:local}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:900px;margin:0 auto;width:100%}
+
+/* ---- Top band: the fingerboard ---- */
+.band{background:var(--ebony);color:var(--on-ebony);position:relative;
+  background-image:linear-gradient(to bottom,transparent 0 9px,var(--ebony-2) 9px 10px,transparent 10px 23px,var(--ebony-2) 23px 24px,transparent 24px 37px,var(--ebony-2) 37px 38px,transparent 38px 51px,var(--ebony-2) 51px 52px,transparent 52px)}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+  background:linear-gradient(90deg,var(--tape-1) 0 18%,transparent 18% 41%,var(--tape-2) 41% 59%,transparent 59% 82%,var(--tape-3) 82% 100%)}
+.band .col{display:flex;align-items:center;gap:10px;padding-block:8px 13px;flex-wrap:wrap}
+.brand{background:none;border:0;display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 2px;min-height:44px;color:var(--on-ebony)}
+.brand b{font-family:var(--font-display);font-weight:900;font-size:24px;letter-spacing:.01em}
+.brand b span{color:var(--rosin)}
+.chips{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;border:1.5px solid var(--ebony-2);background:var(--ebony-2);color:var(--on-ebony);font-weight:700;font-size:15px;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip svg{width:20px;height:20px;flex:none}
+button.chip:hover{border-color:var(--rosin)}
+.chip.stat{cursor:default}
+@media (max-width:520px){.chip .lbl{display:none}.chip{padding:0 10px}.brand b{font-size:21px}}
+
+main{flex:1;padding-block:18px 40px}
+
+/* ---- Buttons ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-family:var(--font-display);font-weight:800;font-size:19px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s, box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.go{background:var(--rosin);color:var(--rosin-ink);border-color:var(--rosin-ink);box-shadow:0 4px 0 var(--rosin-ink)}
+.btn.sp{background:var(--spruce);color:var(--on-spruce);border-color:var(--ink)}
+.btn.ghost{background:transparent;box-shadow:none;border-style:dashed;border-color:var(--ink-3);color:var(--ink-2)}
+.btn.small{min-height:44px;font-size:16px;padding:0 14px}
+.btn[disabled]{opacity:.45;cursor:default}
+.btn svg{width:22px;height:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ---- Rosie + speech ---- */
+.guide{display:flex;gap:12px;align-items:flex-end}
+.guide .rosie{width:86px;height:86px;flex:none}
+.bubble{position:relative;background:var(--card);border:2.5px solid var(--ink);border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:17px;min-width:0;max-width:60ch}
+.bubble b{color:var(--maple)}
+.rosie{display:block}
+.rosie .bob{animation:bob 2.6s ease-in-out infinite;transform-origin:60px 100px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.rosie.cheer .bob{animation:hop .5s ease-out 2}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-12px) scale(1.04,.97)}100%{transform:translateY(0)}}
+
+/* ---- Map ---- */
+.hello{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:18px}
+@media (min-width:760px){.hello{grid-template-columns:1.25fr 1fr;align-items:end}}
+.daily{background:var(--spruce);color:var(--on-spruce);border-radius:var(--r-m);padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.daily .ic{grid-row:span 3;width:58px;height:58px}
+.daily h2{font-size:22px}
+.daily p{font-size:15px;opacity:.95}
+.daily .btn{grid-column:2;justify-self:start;margin-top:6px;min-height:46px;font-size:17px}
+.daily.done{background:var(--card);color:var(--ink)}
+.road{position:relative;margin:0 auto;max-width:620px}
+.road svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.region{position:absolute;left:0;right:0;display:flex;align-items:center;gap:10px;pointer-events:none}
+.region span{font-family:var(--font-display);font-weight:900;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--maple);background:var(--paper);padding:2px 10px;border-radius:6px}
+.region::before,.region::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--maple) 0 8px,transparent 8px 14px);opacity:.6}
+.stop{position:absolute;transform:translate(-50%,-38px);display:flex;flex-direction:column;align-items:center;gap:4px;width:150px;text-align:center;background:none;border:0;cursor:pointer;padding:0}
+.stop .stone{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--rosin-2),var(--rosin) 55%,var(--rosin-edge));border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-family:var(--font-display);font-weight:900;font-size:28px;color:var(--rosin-ink);transition:transform .15s}
+.stop:hover .stone{transform:translateY(-3px) rotate(-4deg)}
+.stop .nm{font-family:var(--font-display);font-weight:800;font-size:16px;line-height:1.1;padding:1px 6px;text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 6px var(--paper)}
+.stop .st{display:flex;gap:2px;height:18px}
+.stop .st svg{width:18px;height:18px}
+.stop.locked{cursor:default}
+.stop.locked .stone{background:var(--stone);color:var(--stone-ink);box-shadow:0 5px 0 var(--stone-ink);border-color:var(--stone-ink)}
+.stop.locked .nm{color:var(--ink-3)}
+.stop.next .stone{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 5px 0 var(--ink),0 0 0 0 var(--rosin)}50%{box-shadow:0 5px 0 var(--ink),0 0 0 10px transparent}}
+.stop .you{position:absolute;top:-58px;width:56px;height:56px;pointer-events:none}
+.mapfoot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:20px}
+
+/* ---- Level play ---- */
+.playtop{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+@media (max-width:560px){.playtop .prog{order:3;flex:1 1 100%}.playtop .ttl{white-space:normal}}
+.playtop .ttl{font-family:var(--font-display);font-weight:800;font-size:18px;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back{min-width:48px;min-height:48px;border-radius:50%;border:2.5px solid var(--ink);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none}
+.back svg{width:22px;height:22px}
+.prog{display:flex;gap:4px;align-items:center;flex:2;min-width:90px;height:16px;position:relative}
+.prog::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--ink-3)}
+.prog i{position:relative;flex:1;height:14px;border-radius:3px;background:var(--paper-2);border:1.5px solid var(--ink-3)}
+.prog i.d{background:var(--rosin);border-color:var(--rosin-edge)}
+.prog i.c{background:var(--tape-2);border-color:var(--ink)}
+.combo{font-family:var(--font-display);font-weight:800;color:var(--maple);font-size:15px;min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+.stage{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r-m);padding:20px clamp(14px,3vw,28px) 22px;box-shadow:0 6px 0 var(--card-edge);display:flex;flex-direction:column;gap:16px;position:relative}
+.prompt{font-family:var(--font-display);font-weight:800;font-size:clamp(21px,3.4vw,27px);line-height:1.2;text-wrap:balance}
+.sub{color:var(--ink-2);font-size:16px}
+.visual{display:flex;justify-content:center;align-items:center;min-height:60px}
+.visual svg{width:100%;height:auto;display:block}
+.visual.tall svg{max-height:min(66vh,600px);width:auto;max-width:100%}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.choices.two{grid-template-columns:repeat(2,1fr)}
+.opt{min-height:58px;border:2.5px solid var(--ink);background:var(--paper);border-radius:12px;font-family:var(--font-display);font-weight:800;font-size:21px;cursor:pointer;padding:6px 10px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s,background .15s;line-height:1.1}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.opt small{font-family:var(--font-body);font-weight:400;font-size:13px;color:var(--ink-2);display:block}
+.opt .stk{display:flex;flex-direction:column;align-items:center}
+.opt svg{height:54px;width:auto;max-width:100%}
+.opt.no{opacity:.4;box-shadow:none;transform:translateY(3px);border-style:dashed;cursor:default}
+.opt.yes{background:var(--good-bg);border-color:var(--good);color:var(--ink)}
+.opt.show{animation:pulse 1s ease-in-out infinite;border-color:var(--good)}
+@keyframes pulse{50%{box-shadow:0 4px 0 var(--good),0 0 0 6px var(--good-bg)}}
+.feedback{position:sticky;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 6px 18px var(--shadow);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:2.5px solid transparent}
+.feedback.good{background:var(--good-bg);border-color:var(--good)}
+.feedback.oops{background:var(--oops-bg);border-color:var(--oops)}
+.feedback .msg{flex:1;min-width:200px}
+.feedback .msg b{font-family:var(--font-display);font-size:20px;display:block}
+.feedback.good .msg b{color:var(--good)}
+.feedback.oops .msg b{color:var(--oops)}
+.feedback .rosie{width:56px;height:56px;flex:none}
+.playbtn{align-self:center}
+.learn{display:grid;gap:16px}
+.learn .art{display:flex;justify-content:center}
+.learn .art svg{max-width:100%;height:auto}
+.factrow{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:6px 10px;background:var(--paper-2);font-weight:700;font-size:15px;min-height:44px;border:0;cursor:pointer}
+.tag i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.tag.play::before{content:"";width:0;height:0;border-left:9px solid var(--spruce);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.mnemo{font-family:var(--font-display);font-weight:800;font-size:19px;background:var(--paper-2);border-radius:10px;padding:10px 14px}
+.mnemo u{text-decoration:none;color:var(--maple);font-size:24px}
+
+/* svg helpers */
+.nt{color:var(--ink)}
+.nt .hl{color:var(--maple)}
+.nt .gd{color:var(--good)}
+.nt .ms{color:var(--oops)}
+.hot{cursor:pointer}
+.hot:hover .hz,.hot:focus-visible .hz{stroke:var(--tape-2);stroke-width:4}
+.hz{fill:transparent;stroke:transparent}
+.hot.no .hz{stroke:var(--oops);stroke-dasharray:5 4;stroke-width:3}
+.hot.yes .hz{stroke:var(--good);stroke-width:5}
+.hot.show .hz{stroke:var(--good);stroke-width:5;stroke-dasharray:6 4}
+.spot{cursor:pointer}
+.spot circle.hz{stroke-width:2.5;stroke:var(--on-ebony-2);stroke-dasharray:4 3}
+.spot[data-f="0"] circle.hz{stroke:var(--rosin-2)}
+.spot:hover circle.hz,.spot:focus-visible circle.hz{stroke:var(--tape-2);fill:var(--paper)}
+.spot.no circle.hz{stroke:var(--oops);fill:var(--oops-bg)}
+.spot.yes circle.hz{stroke:var(--good);fill:var(--good)}
+.spot.show circle.hz{stroke:var(--good);stroke-width:4}
+
+/* rhythm */
+.rh{display:grid;gap:14px}
+.beats{display:flex;gap:10px;justify-content:center}
+.beats i{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--ink);background:var(--paper);transition:transform .06s}
+.beats i.on{background:var(--rosin);transform:scale(1.25)}
+.beats i.one.on{background:var(--maple)}
+.pad{min-height:130px;border-radius:24px;border:3px solid var(--ink);background:radial-gradient(circle at 50% 35%,var(--maple-2),var(--maple));color:var(--white);font-family:var(--font-display);font-weight:900;font-size:40px;cursor:pointer;box-shadow:0 7px 0 var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pad:active,.pad.hit{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.pad[disabled]{background:var(--paper-2);color:var(--ink-3);box-shadow:0 4px 0 var(--ink-3);border-color:var(--ink-3)}
+.rh .count{font-family:var(--font-display);font-weight:900;font-size:22px;text-align:center;min-height:30px;color:var(--maple)}
+
+/* results */
+.result{text-align:left;display:grid;gap:16px}
+.bigstars{display:flex;gap:10px;justify-content:center}
+.bigstars svg{width:min(26vw,104px);height:auto}
+.bigstars .off{opacity:.25}
+.bigstars .pop{animation:starpop .55s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes starpop{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
+.newsticker{display:flex;gap:14px;align-items:center;background:var(--paper-2);border-radius:14px;padding:12px 14px}
+.newsticker svg{width:84px;height:84px;flex:none}
+
+/* stickers */
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;margin-top:16px}
+.stk-slot{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:14px;padding:10px 6px;border-radius:12px;background:var(--card);border:2px dashed var(--card-edge)}
+.stk-slot svg{width:88px;height:88px}
+.stk-slot b{font-family:var(--font-display);font-size:15px;line-height:1.1}
+.stk-slot.got{border-style:solid;border-color:var(--ink)}
+.stk-slot.got svg{animation:none}
+.stk-slot:not(.got) svg{opacity:.35;filter:grayscale(1)}
+.stk-slot span{color:var(--ink-2);font-size:13px}
+
+/* practice */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.skill{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:2.5px solid var(--ink);background:var(--card);cursor:pointer;min-height:72px;box-shadow:0 4px 0 var(--card-edge)}
+.skill svg{width:46px;height:46px;flex:none}
+.skill b{font-family:var(--font-display);font-size:18px;display:block;line-height:1.1}
+.skill span{font-size:14px;color:var(--ink-2)}
+.skill:hover{border-color:var(--maple)}
+.skill.mic{background:var(--spruce);color:var(--on-spruce)}
+.skill.mic span{color:var(--on-spruce);opacity:.9}
+.grp{font-family:var(--font-display);font-weight:900;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--maple);margin-top:22px}
+
+/* parent */
+.holdbtn{position:relative;overflow:hidden;min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--ink-3);background:var(--paper);color:var(--ink-2);font-weight:700;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.holdbtn .fill{position:absolute;inset:0;background:var(--rosin-2);transform-origin:left;transform:scaleX(0);z-index:0}
+.holdbtn span{position:relative;z-index:1}
+.panel{background:var(--card);border:2px solid var(--card-edge);border-radius:var(--r-m);padding:16px 18px;display:grid;gap:12px}
+.ptable{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.ptable td,.ptable th{padding:7px 6px;border-bottom:1px solid var(--card-edge);text-align:left}
+.ptable th{font-size:13px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
+.bar{height:10px;background:var(--paper-2);border-radius:5px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--spruce)}
+.switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
+.switch input{width:26px;height:26px;accent-color:var(--spruce)}
+.pgrid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:800px){.pgrid{grid-template-columns:1fr 1fr}}
+.tw{overflow-x:auto}
+input[type=text]{font:inherit;font-size:19px;min-height:48px;padding:0 12px;border-radius:10px;border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);width:100%;max-width:320px}
+
+/* mic */
+.tuner{display:grid;gap:12px;justify-items:center}
+.tuner .note{font-family:var(--font-display);font-weight:900;font-size:64px;line-height:1}
+.meter{width:100%;max-width:440px}
+.holdring{width:92px;height:92px}
+
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti span{position:absolute;top:-30px;font-size:26px;animation:fall 1.8s ease-in forwards;color:var(--maple)}
+@keyframes fall{to{transform:translateY(105vh) rotate(380deg)}}
+.fadein{animation:fadein .25s ease-out}
+@keyframes fadein{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wob{animation:wob .4s}
+@keyframes wob{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
+</style>
+<!-- /head -->
+<div class="app" id="app">
+  <header class="band">
+    <div class="gut"><div class="col">
+      <button class="brand" data-go="map" aria-label="Rosin Road map">
+        <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#ico-rosie"/></svg>
+        <b>Rosin <span>Road</span></b>
+      </button>
+      <div class="chips">
+        <span class="chip stat" id="chip-stars" title="Stars"></span>
+        <span class="chip stat" id="chip-streak" title="Days in a row"></span>
+        <button class="chip" data-go="stickers" id="chip-stickers"></button>
+        <button class="chip" data-go="practice" id="chip-practice"></button>
+      </div>
+    </div></div>
+  </header>
+  <main class="gut"><div class="col" id="screen"></div></main>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ico-rosie" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="40" rx="40" ry="15" fill="var(--rosin-2)"/>
+      <path d="M10 40 V70 C10 92 90 92 90 70 V40 C90 58 10 58 10 40Z" fill="var(--rosin)"/>
+      <circle cx="37" cy="66" r="5" fill="var(--ebony)"/><circle cx="63" cy="66" r="5" fill="var(--ebony)"/>
+      <path d="M40 77 Q50 85 60 77" stroke="var(--ebony)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="var(--rosin)" stroke="var(--rosin-edge)" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="ico-star-off" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="none" stroke="var(--ink-3)" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="ico-sprout" viewBox="0 0 24 24"><path d="M12 22V11" stroke="var(--tape-3)" stroke-width="2.6" stroke-linecap="round"/><path d="M12 12C12 6 7 4 3 5c0 5 4 8 9 7zM12 10c1-5 5-7 9-6-1 5-4 7-9 6z" fill="var(--tape-3)"/></symbol>
+  </defs>
+</svg>
+
+<script id="rr-core">
+/* ===== Music core: pure functions, no DOM. Checked by selfCheck(). ===== */
+var RR=(function(){
+  var LET='CDEFGAB', SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  function parse(n){var m=/^([A-G])(#|b)?(-?\d)$/.exec(n);if(!m)throw new Error('bad note '+n);return {L:m[1],acc:m[2]||'',oct:+m[3]}}
+  function midi(n){var p=parse(n);return (p.oct+1)*12+SEMI[p.L]+(p.acc==='#'?1:p.acc==='b'?-1:0)}
+  function freqMidi(m){return 440*Math.pow(2,(m-69)/12)}
+  function freq(n){return freqMidi(midi(n))}
+  function dia(n){var p=parse(n);return p.oct*7+LET.indexOf(p.L)}
+  /* staff position: 0 = middle line, +1 per line/space step upward */
+  var CENTER={alto:dia('C4'),treble:dia('B4'),bass:dia('D3')};
+  function pos(n,clef){return dia(n)-CENTER[clef||'alto']}
+  function onLine(p){return ((p%2)+2)%2===0}
+  function ledgers(p){var o=[],i;if(p>=6)for(i=6;i<=p;i+=2)o.push(i);if(p<=-6)for(i=-6;i>=p;i-=2)o.push(i);return o}
+  function lineNumber(p){/* 1..5 from bottom, or 0 if not on a staff line */ if(!onLine(p)||p<-4||p>4)return 0;return (p+4)/2+1}
+  function letter(n){return parse(n).L}
+  function pretty(n){var p=parse(n);return p.L+(p.acc==='#'?'♯':p.acc==='b'?'♭':'')}
+  function prettyOct(n){var p=parse(n);return pretty(n)+p.oct}
+  var STRINGS=[{id:'C',open:'C3'},{id:'G',open:'G3'},{id:'D',open:'D4'},{id:'A',open:'A4'}];
+  /* first position: finger -> note. L2/H2 = low 2 / high 2 */
+  var FING={
+    C:{'0':'C3','1':'D3','L2':'Eb3','H2':'E3','3':'F3','4':'G3'},
+    G:{'0':'G3','1':'A3','L2':'Bb3','H2':'B3','3':'C4','4':'D4'},
+    D:{'0':'D4','1':'E4','L2':'F4','H2':'F#4','3':'G4','4':'A4'},
+    A:{'0':'A4','1':'B4','L2':'C5','H2':'C#5','3':'D5','4':'E5'}};
+  var FSEMI={'0':0,'1':2,'L2':3,'H2':4,'3':5,'4':7};
+  var FNAME={'0':'open (0)','1':'1st finger','L2':'low 2','H2':'high 2','3':'3rd finger','4':'4th finger'};
+  function findFinger(n,allow4){var m=midi(n),out=null;STRINGS.forEach(function(s){Object.keys(FING[s.id]).forEach(function(f){if(f==='4'&&!allow4)return;if(FING[s.id][f]===n&&!out)out={s:s.id,f:f}})});if(!out)STRINGS.forEach(function(s){Object.keys(FING[s.id]).forEach(function(f){if(f==='4'&&!allow4)return;if(midi(FING[s.id][f])===m&&!out)out={s:s.id,f:f}})});return out}
+  var KEYS={C:{name:'C major',sig:[],tonic:'C3'},G:{name:'G major',sig:['F#'],tonic:'G3'},D:{name:'D major',sig:['F#','C#'],tonic:'D4'}};
+  /* where key-signature sharps sit: alto F# = top space (F4), C# = middle line (C4) */
+  var SIGNOTE={alto:{'F#':'F#4','C#':'C#4'},treble:{'F#':'F#5','C#':'C#5'}};
+  var STEPS=[2,2,1,2,2,2,1];
+  function spell(L,oct,target){var nat=(oct+1)*12+SEMI[L],d=target-nat;return L+(d===1?'#':d===-1?'b':'')+oct}
+  function majorScale(tonic){var p=parse(tonic),out=[tonic],m=midi(tonic),li=LET.indexOf(p.L),oct=p.oct;
+    for(var i=0;i<7;i++){m+=STEPS[i];li++;if(li>6){li=0;oct++}out.push(spell(LET[li],oct,m))}return out}
+  function keyHas(key,L){var s=KEYS[key].sig;for(var i=0;i<s.length;i++)if(s[i][0]===L)return s[i];return null}
+  /* which 2 is used on a string in a key: the 2nd-finger letter on each string */
+  var TWO_LETTER={C:'E',G:'B',D:'F',A:'C'};
+  function twoFor(key,str){var L=TWO_LETTER[str];var n=keyHas(key,L)?L+'#':L;var o=FING[str];return midi(o.H2)%12===midi(n+'4')%12?'H2':(midi(o.L2)%12===midi(n+'4')%12?'L2':null)}
+  var DUR={w:4,h:2,q:1,e:.5,wr:4,hr:2,qr:1,er:.5};
+  function barBeats(tokens){return tokens.reduce(function(a,t){return a+DUR[t]},0)}
+  function onsets(bars){var b=0,o=[];bars.forEach(function(bar){bar.forEach(function(t){if(t.slice(-1)!=='r')o.push(b);b+=DUR[t]})});return o}
+
+
+  /* YIN pitch detection on a Float32Array window */
+  function yin(b,sr){var N=b.length,H=N>>1,i,t,tmin=Math.max(2,Math.floor(sr/1100)),tmax=Math.min(H-2,Math.ceil(sr/95)),d=new Float32Array(tmax+2);
+    for(t=1;t<=tmax+1;t++){var s=0;for(i=0;i<H;i++){var x=b[i]-b[i+t];s+=x*x}d[t]=s}
+    var run=0;d[0]=1;for(t=1;t<=tmax+1;t++){run+=d[t];d[t]=run?d[t]*t/run:1}
+    var tau=-1;for(t=tmin;t<=tmax;t++){if(d[t]<0.15){while(t+1<=tmax&&d[t+1]<d[t])t++;tau=t;break}}
+    if(tau<0)return null;var x0=d[tau-1],x1=d[tau],x2=d[tau+1],den=x0+x2-2*x1,bt=den?tau+(x0-x2)/(2*den):tau;
+    return {f:sr/bt,conf:1-x1}}
+  function nearest(f){var m=69+12*Math.log(f/440)/Math.LN2,r=Math.round(m);return {midi:r,cents:(m-r)*100,name:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][((r%12)+12)%12]+(Math.floor(r/12)-1)}}
+  function selfCheck(){
+    var R=[];function ok(name,c){R.push({name:name,pass:!!c})}
+    function near(a,b,t){return Math.abs(a-b)<(t||0.01)}
+    /* alto clef lines bottom->top F3 A3 C4 E4 G4 */
+    ['F3','A3','C4','E4','G4'].forEach(function(n,i){ok('alto line '+(i+1)+' is '+n,pos(n,'alto')===-4+2*i&&lineNumber(pos(n))===i+1)});
+    ok('alto: C4 is middle line',pos('C4','alto')===0);
+    ['G3','B3','D4','F4'].forEach(function(n,i){ok('alto space '+(i+1)+' is '+n,pos(n)===-3+2*i&&!onLine(pos(n)))});
+    ok('alto: C3 sits below one ledger line',pos('C3')===-7&&JSON.stringify(ledgers(pos('C3')))==='[-6]');
+    ok('alto: D3 on one ledger line',pos('D3')===-6&&ledgers(-6).length===1);
+    ok('alto: E3 below staff, no ledger',pos('E3')===-5&&ledgers(-5).length===0);
+    ok('alto: A4 above staff, no ledger',pos('A4')===5&&ledgers(5).length===0);
+    ok('alto: B4 on one ledger line',pos('B4')===6&&JSON.stringify(ledgers(6))==='[6]');
+    ok('alto: D5 needs two ledgers',JSON.stringify(ledgers(pos('D5')))==='[6,8]');
+    ['E4','G4','B4','D5','F5'].forEach(function(n,i){ok('treble line '+(i+1)+' is '+n,pos(n,'treble')===-4+2*i)});
+    ok('treble: middle C on ledger below',pos('C4','treble')===-6);
+    ok('A4 = 440 Hz',near(freq('A4'),440));
+    ok('D4 = 293.66 Hz',near(freq('D4'),293.665,0.01));
+    ok('G3 = 196.00 Hz',near(freq('G3'),195.998,0.01));
+    ok('C3 = 130.81 Hz',near(freq('C3'),130.813,0.01));
+    ok('open strings low to high C3 G3 D4 A4',STRINGS.map(function(s){return s.open}).join()==='C3,G3,D4,A4');
+    ok('strings a perfect fifth apart',midi('G3')-midi('C3')===7&&midi('D4')-midi('G3')===7&&midi('A4')-midi('D4')===7);
+    STRINGS.forEach(function(s){Object.keys(FSEMI).forEach(function(f){ok(s.id+' string '+f+' = '+FING[s.id][f],midi(FING[s.id][f])-midi(s.open)===FSEMI[f])})});
+    ok('D string fingers D E F# G',[FING.D['0'],FING.D['1'],FING.D.H2,FING.D['3']].join()==='D4,E4,F#4,G4');
+    ok('A string fingers A B C# D',[FING.A['0'],FING.A['1'],FING.A.H2,FING.A['3']].join()==='A4,B4,C#5,D5');
+    ok('G string fingers G A B C',[FING.G['0'],FING.G['1'],FING.G.H2,FING.G['3']].join()==='G3,A3,B3,C4');
+    ok('C string fingers C D E F',[FING.C['0'],FING.C['1'],FING.C.H2,FING.C['3']].join()==='C3,D3,E3,F3');
+    ok('D major scale',majorScale('D4').join()==='D4,E4,F#4,G4,A4,B4,C#5,D5');
+    ok('G major scale',majorScale('G3').join()==='G3,A3,B3,C4,D4,E4,F#4,G4');
+    ok('C major scale',majorScale('C3').join()==='C3,D3,E3,F3,G3,A3,B3,C4');
+    ok('D major patterns: D & A strings high 2',twoFor('D','D')==='H2'&&twoFor('D','A')==='H2');
+    ok('G major: G & D high 2, A low 2',twoFor('G','G')==='H2'&&twoFor('G','D')==='H2'&&twoFor('G','A')==='L2');
+    ok('C major: C & G high 2, D & A low 2',twoFor('C','C')==='H2'&&twoFor('C','G')==='H2'&&twoFor('C','D')==='L2'&&twoFor('C','A')==='L2');
+    ok('alto key sig: F# top space, C# middle line',pos(SIGNOTE.alto['F#'])===3&&pos(SIGNOTE.alto['C#'])===0);
+    ok('F#4 is played D string high 2',JSON.stringify(findFinger('F#4'))==='{"s":"D","f":"H2"}');
+    ok('C4 is played G string 3',JSON.stringify(findFinger('C4'))==='{"s":"G","f":"3"}');
+    ok('bars: 4/4 pattern sums to 4',barBeats(['q','q','h'])===4&&barBeats(['e','e','q','hr'])===4);
+    ok('onsets skip rests',JSON.stringify(onsets([['q','qr','h']]))==='[0,2]');
+    [130.81,196,293.66,440,587.33].forEach(function(f){var sr=48000,b=new Float32Array(2048);for(var i=0;i<b.length;i++){var ph=(i*f/sr)%1;b[i]=0.6*(2*ph-1)+0.2*Math.sin(2*Math.PI*f*2*i/sr)}var r=yin(b,sr);ok('YIN finds '+f+' Hz',r&&Math.abs(r.f-f)<f*0.006)});
+    ok('nearest: 445 Hz is A4 about +20 cents',nearest(445).name==='A4'&&Math.round(nearest(445).cents)===20);
+    return R;
+  }
+  return {parse:parse,midi:midi,freq:freq,freqMidi:freqMidi,dia:dia,pos:pos,onLine:onLine,ledgers:ledgers,lineNumber:lineNumber,letter:letter,pretty:pretty,prettyOct:prettyOct,
+    STRINGS:STRINGS,FING:FING,FSEMI:FSEMI,FNAME:FNAME,findFinger:findFinger,KEYS:KEYS,SIGNOTE:SIGNOTE,STEPS:STEPS,majorScale:majorScale,keyHas:keyHas,twoFor:twoFor,
+    DUR:DUR,barBeats:barBeats,onsets:onsets,selfCheck:selfCheck,LET:LET,yin:yin,nearest:nearest};
+})();
+if(typeof module!=='undefined')module.exports=RR;
+</script>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,el){return (el||document).querySelector(s)}, $$=function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s))};
+var screen=$('#screen');
+var rnd=Math.random;
+function ri(n){return Math.floor(rnd()*n)}
+function pick(a){return a[ri(a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=ri(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function seeded(seed){var s=seed>>>0;return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function today(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function say(t){var l=$('#live');if(l){l.textContent='';setTimeout(function(){l.textContent=t},30)}}
+
+/* ================= Storage (safe) ================= */
+var KEY='rosin-road-v1', store=null;
+try{store=window.localStorage;store.setItem('__rr','1');store.removeItem('__rr')}catch(e){store=null}
+function fresh(){return {name:'',levels:{},stickers:{},stats:{},sound:true,streak:{last:null,count:0,best:0},daily:{date:null,count:0},practiceRounds:0,bestCombo:0,introSeen:false}}
+function load(){var s=fresh();try{if(store){var raw=store.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o)s[k]=o[k]}}}catch(e){}return s}
+var S=load();
+function save(){try{if(store)store.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ================= Sound ================= */
+var Snd=(function(){
+  var ctx=null,master=null,verb=null,cache={};
+  function ensure(){
+    if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+      try{ctx=new AC()}catch(e){return null}
+      master=ctx.createGain();master.gain.value=S.sound?0.9:0;
+      var comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;
+      master.connect(comp);comp.connect(ctx.destination);
+      /* tiny room: generated impulse */
+      try{verb=ctx.createConvolver();var len=Math.floor(ctx.sampleRate*1.1),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+        for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)*0.5}
+        verb.buffer=ir;var vg=ctx.createGain();vg.gain.value=0.22;verb.connect(vg);vg.connect(master)}catch(e){verb=null}
+    }
+    if(ctx.state==='suspended')ctx.resume();
+    return ctx;
+  }
+  function out(node){node.connect(master);if(verb)node.connect(verb)}
+  function setOn(v){if(master)master.gain.setTargetAtTime(v?0.9:0,ctx.currentTime,0.02)}
+  /* bowed: two detuned saws -> body EQ -> lowpass, soft bow attack, delayed vibrato */
+  function bow(f,dur,when,vel){var c=ensure();if(!c)return;when=Math.max(when||c.currentTime,c.currentTime)+0.01;dur=dur||1;vel=vel||0.32;
+    var g=c.createGain(),lp=c.createBiquadFilter(),b1=c.createBiquadFilter(),b2=c.createBiquadFilter(),hs=c.createBiquadFilter();
+    lp.type='lowpass';lp.Q.value=0.7;lp.frequency.setValueAtTime(900,when);lp.frequency.linearRampToValueAtTime(Math.min(2600,f*9),when+0.18);
+    b1.type='peaking';b1.frequency.value=320;b1.Q.value=1.2;b1.gain.value=5;
+    b2.type='peaking';b2.frequency.value=1150;b2.Q.value=1.4;b2.gain.value=3;
+    hs.type='highshelf';hs.frequency.value=3200;hs.gain.value=-9;
+    var lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=5.4;lg.gain.setValueAtTime(0,when);lg.gain.linearRampToValueAtTime(0,when+0.3);lg.gain.linearRampToValueAtTime(f*0.0045,when+0.7);lfo.connect(lg);
+    var oscs=[-4,4].map(function(cents){var o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=cents;lg.connect(o.frequency);o.connect(b1);return o});
+    var sub=c.createOscillator();sub.type='triangle';sub.frequency.value=f;var sg=c.createGain();sg.gain.value=0.35;sub.connect(sg);sg.connect(b1);
+    b1.connect(b2);b2.connect(hs);hs.connect(lp);lp.connect(g);out(g);
+    var a=0.07,r=0.28;g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vel*0.18,when+a);g.gain.linearRampToValueAtTime(vel*0.15,when+a+0.15);
+    g.gain.setValueAtTime(vel*0.15,when+dur);g.gain.linearRampToValueAtTime(0,when+dur+r);
+    var end=when+dur+r+0.05;oscs.concat([sub,lfo]).forEach(function(o){o.start(when);o.stop(end)});
+  }
+  /* pizzicato: Karplus-Strong string, cached per pitch */
+  function ks(f){var key=Math.round(f*10);if(cache[key])return cache[key];var sr=ctx.sampleRate,len=Math.floor(sr*1.6),buf=ctx.createBuffer(1,len,sr),d=buf.getChannelData(0);
+    var N=Math.max(2,Math.round(sr/f)),ring=new Float32Array(N),i,idx=0;for(i=0;i<N;i++)ring[i]=(Math.random()*2-1)*(0.6+0.4*Math.sin(Math.PI*i/N));
+    var damp=0.4985+0.0012*Math.min(1,220/f),prev=0;
+    for(i=0;i<len;i++){var nx=(idx+1)%N,v=(ring[idx]+ring[nx])*damp;d[i]=ring[idx];ring[idx]=v*0.9985+prev*0.0;prev=v;idx=nx}
+    /* soften attack */for(i=0;i<60;i++)d[i]*=i/60;
+    cache[key]=buf;return buf}
+  function pluck(f,when,vel){var c=ensure();if(!c)return;when=Math.max(when||c.currentTime,c.currentTime);var s=c.createBufferSource();s.buffer=ks(f);
+    var lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(4000,f*10);var b=c.createBiquadFilter();b.type='peaking';b.frequency.value=300;b.gain.value=4;
+    var g=c.createGain();g.gain.value=(vel||0.5)*0.55;s.connect(b);b.connect(lp);lp.connect(g);out(g);s.start(when)}
+  /* soft woodblock tick for the beat */
+  function tick(when,accent){var c=ensure();if(!c)return;var o=c.createOscillator(),g=c.createGain(),bp=c.createBiquadFilter();o.type='triangle';o.frequency.value=accent?1500:1050;
+    bp.type='bandpass';bp.frequency.value=accent?1500:1050;bp.Q.value=4;g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(accent?0.28:0.17,when+0.003);g.gain.exponentialRampToValueAtTime(0.001,when+0.08);
+    o.connect(bp);bp.connect(g);g.connect(master);o.start(when);o.stop(when+0.1)}
+  function chime(good){var c=ensure();if(!c)return;var t=c.currentTime;if(good){[ 'D5','F#5','A5'].forEach(function(n,i){pluck(RR.freq(n),t+i*0.07,0.35)})}else{pluck(RR.freq('A3'),t,0.25)}}
+  function fanfare(){var c=ensure();if(!c)return;var t=c.currentTime;['D4','F#4','A4','D5'].forEach(function(n,i){bow(RR.freq(n),i===3?1.0:0.22,t+i*0.2,0.3)})}
+  function note(n,dur,when){bow(RR.freq(n),dur||0.9,when)}
+  return {ensure:ensure,bow:bow,pluck:pluck,tick:tick,chime:chime,fanfare:fanfare,note:note,setOn:setOn,get ctx(){return ctx}};
+})();
+document.addEventListener('pointerdown',function once(){Snd.ensure()},{capture:true});
+
+/* ================= Drawing: notation ================= */
+var INK='currentColor';
+function altoClef(x){/* point of clef at middle line (y=0); bars span the staff */
+  return '<g class="clef" transform="translate('+x+',0)"><rect x="0" y="-20.5" width="5.5" height="41" fill="'+INK+'"/><rect x="8" y="-20.5" width="2" height="41" fill="'+INK+'"/>'+
+  '<path d="M10.5 0 L14 -8 C16 -15 20 -20.5 25.5 -20 C32 -19.4 33 -10.5 27.5 -9 C24.8 -8.3 22.3 -9.4 22.4 -11.8" fill="none" stroke="'+INK+'" stroke-width="2.8" stroke-linecap="round"/><circle cx="24.6" cy="-11.6" r="3.2" fill="'+INK+'"/>'+
+  '<path d="M10.5 0 L14 8 C16 15 20 20.5 25.5 20 C32 19.4 33 10.5 27.5 9 C24.8 8.3 22.3 9.4 22.4 11.8" fill="none" stroke="'+INK+'" stroke-width="2.8" stroke-linecap="round"/><circle cx="24.6" cy="11.6" r="3.2" fill="'+INK+'"/></g>'}
+function trebleClef(x){/* spiral curls around the G line (y=10) */
+  return '<g class="clef" transform="translate('+(x+4)+',0)"><path d="M13 13 C7 12 7 4 13 3.5 C20 3 22.5 13 16 16.5 C8 20.5 1.5 12 4.5 4 C7.5 -4 17 -11 17.5 -21 C18 -29 12.5 -32 10.5 -25 C9 -20 10 -14 11 -6 L15.5 26 C16.3 32 9 33.5 7.5 29" fill="none" stroke="'+INK+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="28" r="3" fill="'+INK+'"/></g>'}
+function accGlyph(a,x,y,cls){var c=cls?' class="'+cls+'"':'';
+  if(a==='#')return '<g'+c+' transform="translate('+x+','+y+')"><path d="M-2.5 -11 V10 M2.5 -10 V11" stroke="'+INK+'" stroke-width="1.5"/><path d="M-5.5 -2.5 L5.5 -5.5 M-5.5 5.5 L5.5 2.5" stroke="'+INK+'" stroke-width="3.2"/></g>';
+  if(a==='b')return '<g'+c+' transform="translate('+x+','+y+')"><path d="M-3 -16 V5" stroke="'+INK+'" stroke-width="1.6"/><path d="M-3 5 C6 -1 5.5 -7.5 -3 -2.5" fill="none" stroke="'+INK+'" stroke-width="2.4"/></g>';
+  if(a==='n')return '<g'+c+' transform="translate('+x+','+y+')"><path d="M-3 -13 V4 M3 -4 V13" stroke="'+INK+'" stroke-width="1.5"/><path d="M-3 -3 L3 -5 M-3 5 L3 3" stroke="'+INK+'" stroke-width="3"/></g>';
+  return ''}
+function noteHead(x,y,d,cls){var c=cls?' class="'+cls+'"':'';
+  if(d==='w')return '<g'+c+'><ellipse cx="'+x+'" cy="'+y+'" rx="7.2" ry="4.7" fill="'+INK+'"/><ellipse cx="'+x+'" cy="'+y+'" rx="3.2" ry="3.6" transform="rotate(-40 '+x+' '+y+')" fill="var(--card)"/></g>';
+  if(d==='h')return '<g'+c+'><ellipse cx="'+x+'" cy="'+y+'" rx="6.2" ry="4.4" transform="rotate(-22 '+x+' '+y+')" fill="'+INK+'"/><ellipse cx="'+x+'" cy="'+y+'" rx="4.3" ry="2.1" transform="rotate(-30 '+x+' '+y+')" fill="var(--card)"/></g>';
+  return '<ellipse'+c+' cx="'+x+'" cy="'+y+'" rx="6.2" ry="4.4" transform="rotate(-22 '+x+' '+y+')" fill="'+INK+'"/>'}
+function stemFlag(x,y,d,up,cls,noFlag){if(d==='w')return '';var c=cls?' class="'+cls+'"':'',sx=up?x+5.6:x-5.6,ey=up?y-34:y+34,s='<line'+c+' x1="'+sx+'" y1="'+(y+(up?-1:1))+'" x2="'+sx+'" y2="'+ey+'" stroke="'+INK+'" stroke-width="1.6"/>';
+  if(d==='e'&&!noFlag){s+=up?'<path'+c+' d="M'+sx+' '+ey+' C'+(sx+1)+' '+(ey+8)+' '+(sx+11)+' '+(ey+11)+' '+(sx+8)+' '+(ey+22)+' C'+(sx+9)+' '+(ey+13)+' '+(sx+3)+' '+(ey+10)+' '+sx+' '+(ey+8)+'Z" fill="'+INK+'"/>':
+    '<path'+c+' d="M'+sx+' '+ey+' C'+(sx+1)+' '+(ey-8)+' '+(sx+11)+' '+(ey-11)+' '+(sx+8)+' '+(ey-22)+' C'+(sx+9)+' '+(ey-13)+' '+(sx+3)+' '+(ey-10)+' '+sx+' '+(ey-8)+'Z" fill="'+INK+'"/>'}
+  return s}
+function restGlyph(t,x,cls){var c=cls?' class="'+cls+'"':'';
+  if(t==='wr')return '<rect'+c+' x="'+(x-7)+'" y="-10" width="14" height="5.5" fill="'+INK+'"/>';
+  if(t==='hr')return '<rect'+c+' x="'+(x-7)+'" y="-5.5" width="14" height="5.5" fill="'+INK+'"/>';
+  if(t==='qr')return '<path'+c+' d="M'+(x-3)+' -15 L'+(x+4)+' -6.5 C'+(x+1)+' -3.5 '+(x-1)+' -1 '+(x+4)+' 5 C'+(x-1)+' 3.5 '+(x-5)+' 6 '+(x+1)+' 13" fill="none" stroke="'+INK+'" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(t==='er')return '<g'+c+'><circle cx="'+(x-3)+'" cy="-5" r="2.9" fill="'+INK+'"/><path d="M'+(x-3)+' -3.2 C'+x+' -2 '+(x+3)+' -3 '+(x+5)+' -6.5 L'+(x+0.5)+' 10" fill="none" stroke="'+INK+'" stroke-width="1.8" stroke-linecap="round"/></g>';
+  return ''}
+function timeSigSVG(ts,x){return '<g class="ts" font-family="Grandstander,Trebuchet MS,sans-serif" font-weight="900" font-size="22" text-anchor="middle" fill="'+INK+'"><text x="'+x+'" y="-2.5">'+ts[0]+'</text><text x="'+x+'" y="17.5">'+ts[1]+'</text></g>'}
+function lines(x1,x2){var s='';for(var p=-4;p<=4;p+=2)s+='<line x1="'+x1+'" x2="'+x2+'" y1="'+(-p*5)+'" y2="'+(-p*5)+'" stroke="'+INK+'" stroke-width="1.1"/>';return s}
+/* staff: notes [{n,d,acc(bool),cls,bar}] */
+function staffSVG(o){
+  var clef=o.clef||'alto',notes=o.notes||[],gap=o.gap||36,x=6,parts=[],ps=notes.map(function(nt){return nt.n?RR.pos(nt.n,clef):0});
+  var maxP=Math.max.apply(null,[7].concat(ps.map(function(p){return p+(p>=0?3:7)}))),minP=Math.min.apply(null,[-7].concat(ps.map(function(p){return p-(p<0?3:7)})));
+  if(o.showClef!==false){parts.push(clef==='alto'?altoClef(x+4):trebleClef(x+2));x+=40}
+  if(o.key){RR.KEYS[o.key].sig.forEach(function(a){parts.push(accGlyph('#',x+6,-RR.pos(RR.SIGNOTE[clef][a],clef)*5,'ks'));x+=12});x+=4}
+  if(o.time){parts.push(timeSigSVG(o.time,x+10));x+=24}
+  x+=8+(o.lead||0);
+  var hasAcc=notes.some(function(n){return n.n&&RR.parse(n.n).acc&&n.acc!==false});if(hasAcc)x+=8;
+  notes.forEach(function(nt,i){var cx=x+gap/2;
+    if(nt.n){var p=ps[i],y=-p*5,cls=nt.cls||'';
+      RR.ledgers(p).forEach(function(l){parts.push('<line x1="'+(cx-11)+'" x2="'+(cx+11)+'" y1="'+(-l*5)+'" y2="'+(-l*5)+'" stroke="'+INK+'" stroke-width="1.4"'+(cls?' class="'+cls+'"':'')+'/>')});
+      var acc=RR.parse(nt.n).acc;if(acc&&nt.acc!==false)parts.push(accGlyph(acc,cx-16,y,cls));
+      if(nt.natural)parts.push(accGlyph('n',cx-16,y,cls));
+      var d=nt.d||'w';parts.push(noteHead(cx,y,d,cls));parts.push(stemFlag(cx,y,d,p<0,cls));
+      if(nt.label)parts.push('<text x="'+cx+'" y="'+(-minP*5-3)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink-2)" font-family="Atkinson Hyperlegible,Verdana,sans-serif">'+nt.label+'</text>');
+    }
+    x+=gap;
+    if(nt.bar){parts.push('<line x1="'+x+'" x2="'+x+'" y1="-20" y2="20" stroke="'+INK+'" stroke-width="1.3"'+(nt.barCls?' class="'+nt.barCls+'"':'')+'/>');x+=4}
+  });
+  if(o.end){parts.push('<line x1="'+(x+2)+'" x2="'+(x+2)+'" y1="-20" y2="20" stroke="'+INK+'" stroke-width="1.3"'+(o.endCls?' class="'+o.endCls+'"':'')+'/><rect x="'+(x+5)+'" y="-20" width="4.5" height="40" fill="'+INK+'"'+(o.endCls?' class="'+o.endCls+'"':'')+'/>');x+=12}
+  var W=Math.max(x+6,o.minW||0),H=(maxP-minP)*5;
+  var extra=o.extra||'';
+  return '<svg class="nt" viewBox="0 '+(-maxP*5)+' '+W+' '+H+'" style="max-width:'+Math.round(W*(o.scale||2.2))+'px" role="img" aria-label="'+esc(o.aria||'music staff')+'">'+(o.under||'')+lines(2,W-2)+parts.join('')+extra+'</svg>';
+}
+/* rhythm on one line: bars = [[tokens]] */
+function rhythmLayout(bars,meter){var x=8,parts=[],marks=[],beat=0,unit=30;
+  parts.push(timeSigSVG(meter,x+10));x+=30;
+  bars.forEach(function(bar,bi){var b=0;var pend=null;
+    bar.forEach(function(t,ti){var d=RR.DUR[t],w=16+d*unit*(d<1?1.3:1),cx=x+12,rest=t.slice(-1)==='r';
+      var idx=marks.length;marks.push({beat:beat,x:cx,rest:rest,t:t});
+      if(rest)parts.push('<g class="rn" data-i="'+idx+'">'+restGlyph(t,cx)+'</g>');
+      else{var base=t,beam=false;
+        if(t==='e'){var nxt=bar[ti+1];var onBeat=Math.abs(b-Math.round(b))<1e-6;if(onBeat&&nxt==='e'){beam=true;pend={x:cx}}else if(pend&&!onBeat){beam=true}}
+        parts.push('<g class="rn" data-i="'+idx+'">'+noteHead(cx,0,base==='e'?'q':base)+stemFlag(cx,0,base,true,'',beam)+'</g>');
+        if(beam&&pend&&pend.x!==cx){parts.push('<rect x="'+(pend.x+5.6)+'" y="-34.5" width="'+(cx-pend.x+0.8)+'" height="5" fill="'+INK+'"/>');pend=null}
+      }
+      x+=w;b+=d;beat+=d;});
+    parts.push('<line x1="'+(x+2)+'" x2="'+(x+2)+'" y1="-15" y2="15" stroke="'+INK+'" stroke-width="1.4"/>');x+=10;
+  });
+  var W=x+6;return {svg:'<svg class="nt" viewBox="0 -44 '+W+' 66" style="max-width:'+Math.round(W*2.1)+'px" role="img" aria-label="rhythm">'+'<line x1="2" x2="'+(W-2)+'" y1="0" y2="0" stroke="'+INK+'" stroke-width="1.2"/>'+parts.join('')+'<line id="ph" x1="0" x2="0" y1="-40" y2="18" stroke="var(--tape-2)" stroke-width="3" stroke-linecap="round" opacity="0"/></svg>',marks:marks,total:beat,W:W}}
+function symbolSVG(kind,size){size=size||1;var inner,vb='-20 -40 40 64';
+  if(kind==='w'||kind==='h'||kind==='q'){inner=noteHead(0,0,kind)+stemFlag(0,0,kind,true)}
+  else if(kind==='e'){inner=noteHead(0,0,'q')+stemFlag(-3,0,'e',true).replace(/x1="2.6"/,'')}
+  else if(kind==='ee'){vb='-20 -40 56 64';inner=noteHead(0,0,'q')+stemFlag(0,0,'e',true,'',true)+noteHead(22,0,'q')+stemFlag(22,0,'e',true,'',true)+'<rect x="5.6" y="-34.5" width="22.8" height="5" fill="'+INK+'"/>'}
+  else if(/r$/.test(kind)){inner='<line x1="-14" x2="14" y1="-10" y2="-10" stroke="var(--ink-3)" stroke-width="1"/><line x1="-14" x2="14" y1="0" y2="0" stroke="var(--ink-3)" stroke-width="1"/>'+restGlyph(kind,0)}
+  else if(kind==='#'||kind==='b'||kind==='n'){vb='-14 -22 28 40';inner=accGlyph(kind,0,0)}
+  else if(kind==='down'){vb='-18 -18 36 30';inner='<path d="M-11 8 V-10 H11 V8" fill="none" stroke="'+INK+'" stroke-width="2.4"/><rect x="-11" y="-11" width="22" height="5.5" fill="'+INK+'"/>'}
+  else if(kind==='up'){vb='-18 -18 36 30';inner='<path d="M-9 -12 L0 9 L9 -12" fill="none" stroke="'+INK+'" stroke-width="2.6" stroke-linejoin="miter"/>'}
+  else if(kind==='alto'){vb='-4 -26 44 52';inner=lines(-2,40)+altoClef(4)}
+  else if(kind==='treble'){vb='-4 -36 44 74';inner=lines(-2,40)+trebleClef(4)}
+  else if(kind==='bar'){vb='-20 -26 40 52';inner=lines(-20,20)+'<line x1="0" x2="0" y1="-20" y2="20" stroke="'+INK+'" stroke-width="1.6"/>'}
+  else if(kind==='end'){vb='-20 -26 40 52';inner=lines(-20,20)+'<line x1="-2" x2="-2" y1="-20" y2="20" stroke="'+INK+'" stroke-width="1.4"/><rect x="2" y="-20" width="5" height="40" fill="'+INK+'"/>'}
+  return '<svg class="nt" viewBox="'+vb+'" aria-hidden="true">'+inner+'</svg>'}
+
+/* ================= Drawing: fingerboard ================= */
+var FB={nut:50,bottom:340,len:1000};
+function fbY(f){return FB.nut+FB.len*(1-Math.pow(2,-RR.FSEMI[f]/12))}
+var SX0={C:66,G:98,D:130,A:162},SX1={C:58,G:94,D:134,A:170};
+function sx(s,y){var t=(y-FB.nut)/(FB.bottom-FB.nut);return SX0[s]+(SX1[s]-SX0[s])*t}
+function fingerboardSVG(o){o=o||{};var W=228,p=[];
+  var bl=function(y){return 52-(y-FB.nut)*12/290},br=function(y){return 176+(y-FB.nut)*12/290};
+  p.push('<rect x="44" y="2" width="140" height="52" rx="14" fill="var(--maple)"/>');
+  p.push('<polygon points="'+bl(FB.nut)+','+FB.nut+' '+br(FB.nut)+','+FB.nut+' '+br(FB.bottom)+','+FB.bottom+' '+bl(FB.bottom)+','+FB.bottom+'" fill="var(--ebony)" stroke="var(--ink-3)" stroke-width="1"/>');
+  var tapes=[['1','var(--tape-1)'],['H2','var(--tape-2)'],['3','var(--tape-3)']];
+  if(o.low2!==false)p.push('<line x1="'+bl(fbY('L2'))+'" x2="'+br(fbY('L2'))+'" y1="'+fbY('L2')+'" y2="'+fbY('L2')+'" stroke="var(--tape-low)" stroke-width="3" stroke-dasharray="6 5"/>');
+  tapes.forEach(function(t){var y=fbY(t[0]);p.push('<rect x="'+bl(y)+'" y="'+(y-3.5)+'" width="'+(br(y)-bl(y))+'" height="7" fill="'+t[1]+'"/>')});
+  var lab='font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700" fill="var(--ink-2)"';
+  p.push('<text x="'+(bl(fbY('1'))-8)+'" y="'+(fbY('1')+5)+'" text-anchor="end" font-size="15" '+lab+'>1</text>');
+  p.push('<text x="'+(bl(fbY('H2'))-8)+'" y="'+(fbY('H2')+5)+'" text-anchor="end" font-size="15" '+lab+'>2</text>');
+  p.push('<text x="'+(bl(fbY('3'))-8)+'" y="'+(fbY('3')+5)+'" text-anchor="end" font-size="15" '+lab+'>3</text>');
+  if(o.low2!==false)p.push('<text x="'+(br(fbY('L2'))+6)+'" y="'+(fbY('L2')+4)+'" font-size="11" '+lab+'>low 2</text>');
+  p.push('<rect x="'+(bl(FB.nut)-2)+'" y="'+(FB.nut-5)+'" width="'+(br(FB.nut)-bl(FB.nut)+4)+'" height="7" rx="2" fill="var(--nut)"/>');
+  var thick={C:3.4,G:2.7,D:2.1,A:1.5};
+  RR.STRINGS.forEach(function(s){var hl=o.hlString===s.id;p.push('<line x1="'+SX0[s.id]+'" y1="'+(FB.nut-4)+'" x2="'+SX1[s.id]+'" y2="'+FB.bottom+'" stroke="'+(hl?'var(--rosin)':'var(--string)')+'" stroke-width="'+(thick[s.id]+(hl?1.5:0))+'"/>');
+    p.push('<text x="'+SX0[s.id]+'" y="'+(FB.nut-16)+'" text-anchor="middle" font-size="17" font-family="Grandstander,Trebuchet MS,sans-serif" font-weight="900" fill="var(--on-ebony)">'+s.id+'</text>')});
+  (o.dots||[]).forEach(function(d){var y=d.f==='0'?FB.nut-22:fbY(d.f),x=sx(d.s,y);
+    p.push('<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+(d.color||'var(--rosin)')+'" stroke="var(--ebony)" stroke-width="2"/>');
+    if(d.label)p.push('<text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Atkinson Hyperlegible,Verdana,sans-serif" fill="var(--rosin-ink)">'+d.label+'</text>')});
+  if(o.tap){RR.STRINGS.forEach(function(s){(o.fingers||['0','1','L2','H2','3']).forEach(function(f){var y=f==='0'?FB.nut-22:fbY(f),x=sx(s.id,y);
+    p.push('<g class="spot" tabindex="0" role="button" aria-label="'+s.id+' string, '+RR.FNAME[f]+'" data-s="'+s.id+'" data-f="'+f+'"><circle class="hz" cx="'+x+'" cy="'+y+'" r="13" fill="transparent" stroke="'+(f==='0'?'var(--rosin-2)':'var(--on-ebony-2)')+'" stroke-dasharray="4 3"/></g>')})})}
+  return '<svg viewBox="0 -6 '+W+' '+(FB.bottom+12)+'" style="max-width:'+(o.max||340)+'px" role="img" aria-label="Viola fingerboard with finger tapes">'+p.join('')+'</svg>'}
+
+/* ================= Drawing: viola & bow ================= */
+var BODY='M200,175 C240,175 280,190 280,235 C280,268 270,286 262,296 C250,310 248,350 262,364 C290,385 296,410 296,440 C296,500 250,527 200,527 C150,527 104,500 104,440 C104,410 110,385 138,364 C152,350 150,310 138,296 C130,286 120,268 120,235 C120,190 160,175 200,175 Z';
+var VIOLA_PARTS={scroll:{n:'scroll',f:'The curly top. It is carved by hand from one piece of maple.'},pegs:{n:'pegs',f:'Turn the pegs for big tuning changes. Ask a grown-up to help with these.'},
+  fingerboard:{n:'fingerboard',f:'The smooth black board where your fingers press the strings.'},strings:{n:'strings',f:'Four strings: C, G, D and A.'},
+  bridge:{n:'bridge',f:'It holds the strings up and sends their wiggles into the body.'},fholes:{n:'f-holes',f:'Shaped like a curly letter f. The sound comes out here.'},
+  tailpiece:{n:'tailpiece',f:'It holds the strings at the bottom end.'},tuner:{n:'fine tuner',f:'A tiny screw for small tuning changes.'},
+  chinrest:{n:'chinrest',f:'Your jaw rests here so you can hold the viola without squeezing.'},body:{n:'body',f:'A hollow box with a spruce top and maple back. It makes the sound big.'}};
+function violaSVG(o){o=o||{};var hot=function(id,inner,pad){return o.tap?'<g class="hot" tabindex="0" role="button" aria-label="'+VIOLA_PARTS[id].n+'" data-part="'+id+'">'+inner+(pad||'')+'</g>':inner};
+  var s=[];
+  s.push('<defs><linearGradient id="vmaple" x1="0" x2="1"><stop offset="0" stop-color="var(--maple)"/><stop offset=".5" stop-color="var(--maple-2)"/><stop offset="1" stop-color="var(--maple)"/></linearGradient></defs>');
+  s.push(hot('body','<path d="'+BODY+'" fill="url(#vmaple)" stroke="var(--ink)" stroke-width="3"/><path d="'+BODY+'" transform="translate(200 351) scale(.95) translate(-200 -351)" fill="none" stroke="var(--pernambuco)" stroke-width="1.5"/>','<path class="hz" d="M120,450 C130,500 270,500 280,450 L280,430 120,430Z"/>'));
+  s.push(hot('scroll','<circle cx="200" cy="34" r="20" fill="var(--maple)" stroke="var(--ink)" stroke-width="3"/><path d="M200 34 m0 -5 a5 5 0 1 1 -5 5 a10 10 0 0 1 10 -10 a14 14 0 0 1 14 14" fill="none" stroke="var(--ink)" stroke-width="2.5"/>','<circle class="hz" cx="200" cy="34" r="26"/>'));
+  s.push(hot('pegs','<rect x="148" y="58" width="40" height="11" rx="5" fill="var(--ebony)"/><rect x="148" y="84" width="40" height="11" rx="5" fill="var(--ebony)"/><rect x="212" y="70" width="40" height="11" rx="5" fill="var(--ebony)"/><rect x="212" y="96" width="40" height="11" rx="5" fill="var(--ebony)"/><circle cx="148" cy="63.5" r="9" fill="var(--ebony)"/><circle cx="148" cy="89.5" r="9" fill="var(--ebony)"/><circle cx="252" cy="75.5" r="9" fill="var(--ebony)"/><circle cx="252" cy="101.5" r="9" fill="var(--ebony)"/>','<rect class="hz" x="134" y="50" width="132" height="62" rx="12"/>'));
+  s.push('<rect x="185" y="48" width="30" height="66" rx="7" fill="var(--maple)" stroke="var(--ink)" stroke-width="2.5"/><rect x="192" y="56" width="16" height="52" rx="5" fill="var(--ebony-2)"/>');
+  s.push(hot('fingerboard','<path d="M188,114 L212,114 L222,330 C216,338 184,338 178,330 Z" fill="var(--ebony)" stroke="var(--ink)" stroke-width="2"/>','<path class="hz" d="M184,118 L216,118 L226,300 L174,300 Z"/>'));
+  s.push(hot('fholes','<g fill="none" stroke="var(--ebony)" stroke-width="4" stroke-linecap="round"><path d="M160,338 C150,350 163,366 151,381 C140,395 151,410 141,421"/><path d="M240,338 C250,350 237,366 249,381 C260,395 249,410 259,421"/></g><g fill="var(--ebony)"><circle cx="161" cy="337" r="4.5"/><circle cx="140" cy="422" r="4.5"/><circle cx="239" cy="337" r="4.5"/><circle cx="260" cy="422" r="4.5"/></g>','<rect class="hz" x="128" y="326" width="40" height="106" rx="14"/><rect class="hz" x="232" y="326" width="40" height="106" rx="14"/>'));
+  s.push(hot('chinrest','<path d="M108,486 C112,520 190,530 196,510 C198,498 180,494 160,494 C140,494 120,488 108,486 Z" fill="var(--ebony-2)" stroke="var(--ink)" stroke-width="2.5"/>','<path class="hz" d="M100,478 C104,532 200,540 204,506 L200,484 Z"/>'));
+  s.push(hot('tailpiece','<path d="M178,448 L222,448 C222,480 214,505 206,514 L194,514 C186,505 178,480 178,448 Z" fill="var(--ebony)" stroke="var(--ink)" stroke-width="2"/>','<path class="hz" d="M174,444 L226,444 L214,520 L186,520 Z"/>'));
+  var sxN=[193.5,197.8,202.2,206.5],sxB=[183,194.5,205.5,217],sxT=[186,195,205,214],th=[2.6,2.1,1.7,1.3];
+  var str='';for(var i=0;i<4;i++)str+='<polyline points="'+sxN[i]+',112 '+sxB[i]+',398 '+sxT[i]+',452" fill="none" stroke="var(--string)" stroke-width="'+th[i]+'"/>';
+  s.push(hot('strings',str,'<rect class="hz" x="172" y="336" width="56" height="54" rx="8"/>'));
+  s.push(hot('bridge','<path d="M166,404 L234,404 L229,392 C216,385 184,385 171,392 Z" fill="var(--bridge)" stroke="var(--ink)" stroke-width="2"/><path d="M190,397 a10 6 0 0 1 20 0" fill="none" stroke="var(--pernambuco)" stroke-width="1.5"/>','<rect class="hz" x="160" y="380" width="80" height="30" rx="8"/>'));
+  s.push(hot('tuner','<circle cx="214" cy="458" r="4.5" fill="var(--string)" stroke="var(--ink)" stroke-width="1.5"/>','<circle class="hz" cx="214" cy="458" r="12"/>'));
+  s.push('<circle cx="200" cy="531" r="5" fill="var(--ebony)"/>');
+  if(o.labels){var L=function(t,x1,y1,x2,y2,anchor){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="var(--ink-2)" stroke-width="1.5"/><text x="'+(x2+(anchor==='end'?-6:6))+'" y="'+(y2+5)+'" text-anchor="'+anchor+'" font-size="16" font-weight="700" fill="var(--ink)" font-family="Atkinson Hyperlegible,Verdana,sans-serif">'+t+'</text>'};
+    s.push(L('scroll',218,30,300,30,'start')+L('pegs',258,80,300,80,'start')+L('fingerboard',214,220,300,220,'start')+L('f-holes',254,380,312,330,'start')+L('bridge',230,396,316,396,'start')+L('fine tuner',218,460,312,450,'start')+L('tailpiece',214,490,300,500,'start')+
+      L('strings',196,300,90,280,'end')+L('chinrest',130,505,90,520,'end')+L('body',125,420,80,430,'end'));}
+  return '<svg viewBox="'+(o.labels?'0 0 400 540':'90 4 220 536')+'" style="max-width:'+(o.labels?440:280)+'px" role="img" aria-label="A viola">'+s.join('')+'</svg>'}
+var BOW_PARTS={tip:{n:'tip',f:'The pointy end, far from your hand.'},stick:{n:'stick',f:'The long wooden stick. It bends gently toward the hair.'},hair:{n:'hair',f:'Real horsehair! Rosin makes it grippy so the string can sing.'},frog:{n:'frog',f:'Where your hand holds the bow. Funny name, right?'},screw:{n:'screw',f:'Turn it to tighten the hair before you play, and loosen it after.'}};
+function bowSVG(o){o=o||{};var hot=function(id,inner,pad){return o.tap?'<g class="hot" tabindex="0" role="button" aria-label="'+BOW_PARTS[id].n+'" data-part="'+id+'">'+inner+(pad||'')+'</g>':inner};var s=[];
+  s.push(hot('hair','<line x1="104" y1="92" x2="604" y2="80" stroke="var(--hair)" stroke-width="7"/><line x1="104" y1="92" x2="604" y2="80" stroke="var(--ink-3)" stroke-width="1" opacity=".5"/>','<path class="hz" d="M110,82 L590,72 L590,96 L110,104 Z"/>'));
+  s.push(hot('stick','<path d="M70,58 C250,82 450,82 606,52" fill="none" stroke="var(--pernambuco)" stroke-width="7" stroke-linecap="round"/>','<path class="hz" d="M180,58 C300,80 450,80 560,56 L560,72 C450,94 300,94 180,74 Z"/>'));
+  s.push('<rect x="126" y="56" width="52" height="12" rx="4" fill="var(--string)" transform="rotate(4 152 62)"/>');
+  s.push(hot('tip','<path d="M596,46 L622,40 L626,52 L606,84 L598,82 Z" fill="var(--nut)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>','<rect class="hz" x="582" y="30" width="54" height="64" rx="10"/>'));
+  s.push(hot('frog','<path d="M76,60 L124,64 L124,96 L98,108 L80,96 Z" fill="var(--ebony)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="80" r="6" fill="var(--nut)"/>','<rect class="hz" x="68" y="54" width="64" height="62" rx="10"/>'));
+  s.push(hot('screw','<rect x="36" y="50" width="34" height="14" rx="4" fill="var(--string)" stroke="var(--ink)" stroke-width="2"/><path d="M44 50 v14 M52 50 v14 M60 50 v14" stroke="var(--ink-3)" stroke-width="1.5"/>','<rect class="hz" x="22" y="36" width="56" height="42" rx="10"/>'));
+  if(o.labels){var L=function(t,x,y,ty){return '<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+ty+'" stroke="var(--ink-2)" stroke-width="1.5"/><text x="'+x+'" y="'+(ty+(ty<y?-6:18))+'" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)" font-family="Atkinson Hyperlegible,Verdana,sans-serif">'+t+'</text>'};
+    s.push(L('screw',52,50,22)+L('frog',100,104,136)+L('stick',360,79,22)+L('hair',360,88,136)+L('tip',612,44,22))}
+  return '<svg viewBox="10 '+(o.labels?-6:24)+' 630 '+(o.labels?160:100)+'" style="max-width:620px" role="img" aria-label="A viola bow">'+s.join('')+'</svg>'}
+
+/* keyboard strip for scale builder: two octaves from C of start octave */
+function keysSVG(startOct,marks){var whites=[],blacks=[],W=14,x=0,mset={};(marks||[]).forEach(function(m){mset[m]=1});
+  for(var o=startOct;o<startOct+2;o++)RR.LET.split('').forEach(function(L){var m=RR.midi(L+o);whites.push('<rect x="'+x+'" y="0" width="'+(W-1)+'" height="52" rx="2" fill="'+(mset[m]?'var(--rosin)':'var(--white)')+'" stroke="var(--ink)" stroke-width="1.2"/>');
+    if('CDFGA'.indexOf(L)>=0){var mb=m+1;blacks.push('<rect x="'+(x+W*0.62)+'" y="0" width="'+(W*0.72)+'" height="32" rx="1.5" fill="'+(mset[mb]?'var(--maple)':'var(--ebony)')+'"/>')}x+=W});
+  return '<svg viewBox="-1 -1 '+(x+2)+' 54" style="max-width:420px" role="img" aria-label="piano keys showing the scale">'+whites.join('')+blacks.join('')+'</svg>'}
+
+/* ================= Rosie (the guide) ================= */
+function rosie(mood,cls){mood=mood||'happy';
+  var arms=mood==='cheer'?'<path d="M16 66 C6 56 6 44 10 36 M104 66 C114 56 114 44 110 36" stroke="var(--rosin-edge)" stroke-width="6" fill="none" stroke-linecap="round"/>':'<path d="M16 70 C8 74 6 82 10 88 M104 70 C112 74 114 82 110 88" stroke="var(--rosin-edge)" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  var mouth=mood==='cheer'?'<path d="M50 80 Q60 94 70 80 Z" fill="var(--ebony)"/>':mood==='think'?'<ellipse cx="62" cy="84" rx="4" ry="3.5" fill="var(--ebony)"/>':'<path d="M51 81 Q60 89 69 81" stroke="var(--ebony)" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+  var eyes=mood==='cheer'?'<path d="M42 69 q5 -7 10 0 M68 69 q5 -7 10 0" stroke="var(--ebony)" stroke-width="3.6" fill="none" stroke-linecap="round"/>':'<circle cx="47" cy="69" r="5.5" fill="var(--ebony)"/><circle cx="73" cy="69" r="5.5" fill="var(--ebony)"/><circle cx="49" cy="67" r="1.8" fill="var(--white)"/><circle cx="75" cy="67" r="1.8" fill="var(--white)"/>';
+  if(mood==='think')eyes=eyes.replace(/cy="69"/g,'cy="66"');
+  return '<svg class="rosie '+(mood==='cheer'?'cheer ':'')+(cls||'')+'" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="34" ry="5" fill="var(--shadow)"/><g class="bob">'+
+   '<ellipse cx="44" cy="103" rx="9" ry="5" fill="var(--rosin-edge)"/><ellipse cx="76" cy="103" rx="9" ry="5" fill="var(--rosin-edge)"/>'+arms+
+   '<path d="M16 46 V78 C16 104 104 104 104 78 V46 Z" fill="var(--rosin)" stroke="var(--rosin-edge)" stroke-width="3"/>'+
+   '<ellipse cx="60" cy="46" rx="44" ry="17" fill="var(--rosin-2)" stroke="var(--rosin-edge)" stroke-width="3"/>'+
+   '<ellipse cx="46" cy="42" rx="14" ry="4.5" fill="var(--white)" opacity=".55"/>'+
+   '<path d="M64 33 C70 14 88 10 96 18" stroke="var(--hair)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 33 C62 18 74 8 84 10" stroke="var(--hair)" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+   eyes+'<ellipse cx="36" cy="80" rx="6" ry="3.5" fill="var(--blush)" opacity=".75"/><ellipse cx="84" cy="80" rx="6" ry="3.5" fill="var(--blush)" opacity=".75"/>'+mouth+'</g></svg>'}
+
+/* ================= Sticker art ================= */
+function icon(k){var I='var(--ink)',W='var(--white)';
+  switch(k){
+  case 'viola':return '<g transform="translate(50 54) scale(.17) translate(-200 -330)"><path d="'+BODY+'" fill="var(--maple-2)" stroke="'+I+'" stroke-width="12"/><path d="M188,114 L212,114 L222,330 L178,330Z" fill="var(--ebony)"/><circle cx="200" cy="50" r="30" fill="var(--maple-2)" stroke="'+I+'" stroke-width="12"/><rect x="185" y="50" width="30" height="70" fill="var(--maple-2)" stroke="'+I+'" stroke-width="10"/></g>';
+  case 'bow':return '<path d="M18 80 C40 50 60 34 84 18" stroke="var(--pernambuco)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M24 86 L86 24" stroke="var(--hair)" stroke-width="4"/><rect x="14" y="76" width="16" height="12" rx="3" transform="rotate(-45 22 82)" fill="var(--ebony)"/>';
+  case 'strings':return '<g font-family="Grandstander,sans-serif" font-weight="900" font-size="18" text-anchor="middle" fill="'+W+'">'+['C','G','D','A'].map(function(s,i){return '<line x1="'+(26+i*16)+'" y1="34" x2="'+(26+i*16)+'" y2="86" stroke="'+W+'" stroke-width="'+(4-i*0.7)+'"/><text x="'+(26+i*16)+'" y="28">'+s+'</text>'}).join('')+'</g>';
+  case 'staff':return '<g stroke="'+W+'" stroke-width="2.5">'+[30,40,50,60,70].map(function(y){return '<line x1="16" x2="84" y1="'+y+'" y2="'+y+'"/>'}).join('')+'</g><ellipse cx="50" cy="50" rx="9" ry="6.5" transform="rotate(-20 50 50)" fill="'+W+'"/>';
+  case 'alto':return '<g transform="translate(30 50) scale(1.25)" style="color:#fff">'+lines(-8,40).replace(/stroke="currentColor"/g,'stroke="#ffffff"')+altoClef(2).replace(/currentColor/g,'#ffffff')+'</g>';
+  case 'note':return '<g transform="translate(46 64) scale(1.7)">'+(noteHead(0,0,'q')+stemFlag(0,0,'q',true)).replace(/currentColor/g,'#ffffff')+'</g>';
+  case 'eighths':return '<g transform="translate(32 66) scale(1.45)">'+symbolSVG('ee').replace(/^<svg[^>]*>|<\/svg>$/g,'').replace(/currentColor/g,'#ffffff')+'</g>';
+  case 'meter':return '<text x="50" y="47" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="38" fill="'+W+'">3</text><text x="50" y="82" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="38" fill="'+W+'">4</text>';
+  case 'metronome':return '<path d="M34 84 L42 18 H58 L66 84 Z" fill="var(--maple-2)" stroke="'+I+'" stroke-width="3"/><line x1="50" y1="76" x2="66" y2="24" stroke="'+I+'" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="42" r="5" fill="'+I+'"/>';
+  case 'tapes':return '<path d="M38 14 H62 L68 88 H32 Z" fill="var(--ebony)"/><rect x="34" y="34" width="32" height="7" fill="var(--tape-1)"/><rect x="33" y="52" width="34" height="7" fill="var(--tape-2)"/><rect x="33" y="68" width="35" height="7" fill="var(--tape-3)"/>';
+  case 'fhole':return '<path d="M58 16 C44 32 64 50 48 66 C36 78 46 86 40 90" stroke="'+I+'" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="59" cy="16" r="6" fill="'+I+'"/><circle cx="38" cy="88" r="6" fill="'+I+'"/>';
+  case 'sharp':return '<g transform="translate(50 50) scale(2.6)">'+accGlyph('#',0,0).replace(/currentColor/g,'#ffffff')+'</g>';
+  case 'flat':return '<g transform="translate(52 56) scale(2.6)">'+accGlyph('b',0,0).replace(/currentColor/g,'#ffffff')+'</g>';
+  case 'key':return '<g transform="translate(36 52) scale(2.1)">'+accGlyph('#',0,-4).replace(/currentColor/g,'#ffffff')+accGlyph('#',13,4).replace(/currentColor/g,'#ffffff')+'</g>';
+  case 'stairs':return '<path d="M14 84 H30 V68 H46 V52 H62 V36 H78 V20 H88 V84 Z" fill="'+W+'"/>';
+  case 'ear':return '<path d="M36 40 C36 20 70 16 70 42 C70 56 56 58 56 70 C56 84 40 86 38 74" stroke="'+W+'" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M48 44 C48 34 60 34 60 44" stroke="'+W+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  case 'trophy':return '<path d="M30 18 H70 V40 C70 56 60 62 50 62 C40 62 30 56 30 40 Z" fill="var(--rosin-2)" stroke="'+I+'" stroke-width="3"/><path d="M30 26 C16 26 18 46 32 46 M70 26 C84 26 82 46 68 46" stroke="'+I+'" stroke-width="3" fill="none"/><rect x="44" y="62" width="12" height="12" fill="var(--rosin-2)" stroke="'+I+'" stroke-width="3"/><rect x="32" y="74" width="36" height="10" rx="2" fill="var(--maple)" stroke="'+I+'" stroke-width="3"/>';
+  case 'sun':return '<circle cx="50" cy="50" r="17" fill="var(--rosin-2)" stroke="'+I+'" stroke-width="3"/>'+[0,45,90,135,180,225,270,315].map(function(a){return '<line x1="50" y1="22" x2="50" y2="12" stroke="'+W+'" stroke-width="5" stroke-linecap="round" transform="rotate('+a+' 50 50)"/>'}).join('');
+  case 'sprout':return '<path d="M50 86 V48" stroke="'+W+'" stroke-width="6" stroke-linecap="round"/><path d="M50 52 C50 30 32 22 16 26 C16 44 30 54 50 52 Z M50 46 C54 26 70 18 86 22 C82 40 68 48 50 46 Z" fill="'+W+'"/>';
+  case 'spruce':return '<path d="M50 12 L72 44 H60 L78 68 H58 V86 H42 V68 H22 L40 44 H28 Z" fill="'+W+'"/>';
+  case 'star':return '<path d="M50 14 l10.5 22 24 3-17.8 16.4 4.7 23.6L50 67.4 28.6 79l4.7-23.6L15.5 39l24-3z" fill="var(--rosin-2)" stroke="'+I+'" stroke-width="3" stroke-linejoin="round"/>';
+  case 'mic':return '<rect x="38" y="14" width="24" height="44" rx="12" fill="'+W+'"/><path d="M28 46 C28 70 72 70 72 46 M50 66 V84 M38 84 H62" stroke="'+W+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  case 'rosie':return '<g transform="translate(8 6) scale(.7)">'+rosie('happy').replace(/^<svg[^>]*>|<\/svg>$/g,'').replace('class="bob"','')+'</g>';
+  case 'scroll':return '<path d="M50 88 V52" stroke="var(--ebony)" stroke-width="12" stroke-linecap="round"/><circle cx="50" cy="38" r="22" fill="var(--maple-2)" stroke="'+I+'" stroke-width="3"/><path d="M50 38 m0 -5 a5 5 0 1 1 -5 5 a10 10 0 0 1 10 -10 a15 15 0 0 1 15 15" fill="none" stroke="'+I+'" stroke-width="3.5" stroke-linecap="round"/>';
+  case 'pizz':return '<text x="50" y="62" text-anchor="middle" font-family="Grandstander,sans-serif" font-style="italic" font-weight="900" font-size="30" fill="'+W+'">pizz.</text>';
+  case 'notes':return '<g stroke="'+W+'" stroke-width="2">'+[34,44,54,64,74].map(function(y){return '<line x1="14" x2="86" y1="'+y+'" y2="'+y+'"/>'}).join('')+'</g><ellipse cx="34" cy="59" rx="8" ry="5.5" fill="'+W+'"/><ellipse cx="54" cy="44" rx="8" ry="5.5" fill="'+W+'"/><ellipse cx="74" cy="29" rx="8" ry="5.5" fill="'+W+'"/><line x1="64" x2="84" y1="24" y2="24" stroke="'+W+'" stroke-width="2"/>';
+  }return ''}
+function stickerSVG(st){var col=st.c||'var(--tape-2)';
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="46" fill="var(--shadow)"/><circle cx="50" cy="50" r="46" fill="var(--white)"/><circle cx="50" cy="50" r="40" fill="'+col+'"/>'+icon(st.icon)+'</svg>'}
+function starsRow(n,size){var s='';for(var i=0;i<3;i++)s+='<svg viewBox="0 0 24 24" aria-hidden="true"'+(size?' width="'+size+'" height="'+size+'"':'')+'><use href="#'+(i<n?'ico-star':'ico-star-off')+'"/></svg>';return s}
+
+/* ================= Question generators ================= */
+var ALTO_LINES=['F3','A3','C4','E4','G4'],ALTO_SPACES=['G3','B3','D4','F4'],READ_ALL=['C3','D3','E3','F3','G3','A3','B3','C4','D4','E4','F4','G4','A4','B4'];
+var OPEN=['C3','G3','D4','A4'];
+function letterChoices(correct,pool){var opts=[correct];var all=shuffle(pool||RR.LET.split(''));for(var i=0;i<all.length&&opts.length<4;i++)if(opts.indexOf(all[i])<0)opts.push(all[i]);return shuffle(opts).map(function(l){return {label:l,value:l}})}
+function choice(o){o.type='choice';return o}
+var COMBO_WORDS=['Lovely!','Yes!','Beautiful!','You got it!','Super bowing!','Nailed it!','Bravo!','Spot on!','Ringing true!'];
+var OOPS_WORDS=['Almost!','So close!','Good try!','Nearly!','Keep going!'];
+
+var G={
+  violaPart:function(){var k=pick(['scroll','pegs','fingerboard','strings','bridge','fholes','tailpiece','chinrest','tuner']);return {type:'tapPart',which:'viola',target:k,prompt:'Tap the '+VIOLA_PARTS[k].n+'.',explain:VIOLA_PARTS[k].f,skill:'parts'}},
+  bowPart:function(){var k=pick(Object.keys(BOW_PARTS));return {type:'tapPart',which:'bow',target:k,prompt:'Tap the bow’s '+BOW_PARTS[k].n+'.',explain:BOW_PARTS[k].f,skill:'parts'}},
+  bowing:function(){var q=pick([
+    function(){return choice({prompt:'What does this sign mean?',visual:'<div style="width:110px">'+symbolSVG('down')+'</div>',choices:[{label:'Down-bow',value:1},{label:'Up-bow',value:0}],answer:1,explain:'Down-bow: pull the bow from the frog toward the tip.',hint:'This one looks like a little table.'})},
+    function(){return choice({prompt:'What does this sign mean?',visual:'<div style="width:110px">'+symbolSVG('up')+'</div>',choices:[{label:'Down-bow',value:0},{label:'Up-bow',value:1}],answer:1,explain:'Up-bow: push the bow from the tip back to the frog. The V points like an arrow.',hint:'It looks like the letter V.'})},
+    function(){return choice({prompt:'A down-bow moves the bow…',choices:[{label:'frog → tip',value:1},{label:'tip → frog',value:0}],answer:1,explain:'Down-bow starts near your hand (the frog) and travels to the tip.'})},
+    function(){return choice({prompt:'“Pizz.” in the music means…',choices:[{label:'Pluck the string',value:1},{label:'Use the bow',value:0},{label:'Play loud',value:2}],answer:1,explain:'Pizz. is short for pizzicato: pluck with your finger.'})},
+    function(){return choice({prompt:'“Arco” in the music means…',choices:[{label:'Pluck the string',value:0},{label:'Use the bow',value:1},{label:'Stop playing',value:2}],answer:1,explain:'Arco means: pick up the bow and play with it again.'})},
+    function(){return choice({prompt:'Which sign means up-bow?',choices:[{html:symbolSVG('down'),label:'down-bow sign',value:0},{html:symbolSVG('up'),label:'up-bow sign',value:1}],answer:1,explain:'The V is up-bow.'})},
+    function(){return choice({prompt:'What makes the bow hair grippy?',choices:[{label:'Rosin',value:1},{label:'Water',value:0},{label:'Glitter',value:2}],answer:1,explain:'Rosin! That’s me. A few swipes and the hair can grab the string.'})},
+    function(){var p=rnd()<0.5,s=pick(OPEN);return choice({prompt:'Listen. Was that pizz or arco?',sound:function(){if(p)Snd.pluck(RR.freq(s));else Snd.note(s,1.1)},choices:[{label:'Pizz (plucked)',value:1},{label:'Arco (bowed)',value:0}],answer:p?1:0,explain:p?'Plucked notes go “plink” and fade quickly.':'Bowed notes keep singing as long as the bow moves.',ear:true})}
+  ]);return Object.assign(q(),{skill:'bowing'})},
+  strings:function(){var q=pick([
+    function(){return choice({prompt:'Which is the viola’s lowest string?',choices:'CGDA'.split('').map(function(s){return {label:s,value:s}}),answer:'C',explain:'C is the big, deep string. Violins don’t have it!'})},
+    function(){return choice({prompt:'Which is the highest string?',choices:'CGDA'.split('').map(function(s){return {label:s,value:s}}),answer:'A',explain:'A is the thinnest and highest string.'})},
+    function(){var i=1+ri(2),a=RR.STRINGS[i-1].id,b=RR.STRINGS[i+1].id;return choice({prompt:'Which string is between '+a+' and '+b+'?',choices:'CGDA'.split('').map(function(s){return {label:s,value:s}}),answer:RR.STRINGS[i].id,explain:'Low to high: C, G, D, A.'})},
+    function(){var s=pick(RR.STRINGS);return {type:'fbTap',prompt:'Tap the open '+s.id+' string (above the nut).',s:s.id,f:'0',fingers:['0'],explain:'Open means no fingers down.'}},
+    function(){return choice({prompt:'Put the strings in order, low to high.',choices:shuffle([['C G D A',1],['A D G C',0],['G C D A',0],['C D G A',0]]).map(function(x){return {label:x[0],value:x[1]}}),answer:1,explain:'C G D A. Try: “Cats Go Dancing Always.”'})}
+  ]);return Object.assign(q(),{skill:'strings'})},
+  earString:function(n){n=n||4;var opts=n===2?shuffle(OPEN).slice(0,2):OPEN.slice(),t=pick(opts),sid=t[0];
+    return choice({prompt:'Which open string was that?',sound:function(){Snd.note(t,1.3)},choices:opts.map(function(o){return {label:o[0],sub:o==='C3'?'lowest':o==='A4'?'highest':'',value:o[0]}}),answer:sid,explain:'That was the '+sid+' string.',ear:true,skill:'earString'})},
+  staff:function(){var q=pick([
+    function(){return choice({prompt:'How many lines are in a staff?',visual:staffSVG({showClef:false,notes:[{},{},{}],aria:'an empty staff'}),choices:[3,4,5,6].map(function(v){return {label:v,value:v}}),answer:5,explain:'Five lines, and four spaces between them.'})},
+    function(){return choice({prompt:'How many spaces are between the lines?',visual:staffSVG({showClef:false,notes:[{},{},{}]}),choices:[3,4,5].map(function(v){return {label:v,value:v}}),answer:4,explain:'Four spaces.'})},
+    function(){var n=pick(ALTO_LINES.concat(ALTO_SPACES)),l=RR.onLine(RR.pos(n));return choice({prompt:'Is this note on a line or in a space?',visual:staffSVG({showClef:false,notes:[{},{n:n,cls:'hl'},{}]}),choices:[{label:'Line',value:1},{label:'Space',value:0}],answer:l?1:0,explain:l?'The line goes right through the middle of the note.':'The note sits between two lines.'})},
+    function(){var n=pick(ALTO_LINES),ln=RR.lineNumber(RR.pos(n));return choice({prompt:'Which line is this note on? Count from the bottom.',visual:staffSVG({showClef:false,notes:[{},{n:n,cls:'hl'},{}]}),choices:[1,2,3,4,5].map(function(v){return {label:['1st','2nd','3rd','4th','5th'][v-1],value:v}}),answer:ln,explain:'Count up from the bottom line: that’s line '+ln+'.'})},
+    function(){return choice({prompt:'What is the line marked in color?',visual:staffSVG({clef:'alto',time:[4,4],notes:[{n:'D4',d:'q'},{n:'E4',d:'q'},{n:'F#4',d:'h',bar:true,barCls:'hl'},{n:'G4',d:'w'}],end:true}),choices:[{label:'Bar line',value:1},{label:'Double bar',value:0},{label:'Stem',value:2}],answer:1,explain:'A bar line splits music into bars (also called measures).'})},
+    function(){return choice({prompt:'What does this double bar at the end mean?',visual:staffSVG({clef:'alto',notes:[{n:'A4',d:'h'},{n:'D4',d:'h'}],end:true,endCls:'hl'}),choices:[{label:'The end',value:1},{label:'Play faster',value:0},{label:'Pluck',value:2}],answer:1,explain:'A thin line and a thick line together mean the piece is finished.'})},
+    function(){return choice({prompt:'Bar lines split the music into…',choices:[{label:'Bars (measures)',value:1},{label:'Strings',value:0},{label:'Clefs',value:2}],answer:1,explain:'Each bar holds the number of beats the time signature says.'})},
+    function(){return choice({prompt:'Which clef do violas read most?',choices:[{html:symbolSVG('alto'),label:'Alto clef',value:1},{html:symbolSVG('treble'),label:'Treble clef',value:0}],answer:1,explain:'Alto clef! Violins read treble clef. Violas use treble only for very high notes.'})}
+  ]);return Object.assign(q(),{skill:'staff'})},
+  altoRead:function(set){var pool=set==='lines'?ALTO_LINES:set==='spaces'?ALTO_SPACES:set==='open'?OPEN:set==='ledger'?['C3','D3','E3','A4','B4']:READ_ALL;var n=pick(pool),L=RR.letter(n);
+    var lp=RR.ledgers(RR.pos(n)),ex='That’s '+L+(n==='C4'?' — middle C, right where the clef points!':'.');if(lp.length)ex+=' See the little ledger line? It makes the staff a bit longer.';
+    if(OPEN.indexOf(n)>=0)ex+=' It’s the open '+L+' string!';
+    return choice({prompt:set==='open'?'Which open string is this?':'What note is this?',visual:staffSVG({notes:[{n:n,cls:'hl'}],gap:44,aria:'a note on the alto clef'}),choices:set==='open'?OPEN.map(function(o){return {label:o[0],value:o[0]}}):letterChoices(L),answer:L,explain:ex,sound:null,after:function(){Snd.note(n,0.9)},hint:'Find middle C first: it’s the middle line, where the clef points. Then count up or down.',skill:'altoRead'})},
+  values:function(){var q=pick([
+    function(){var k=pick(['w','h','q']),b={w:4,h:2,q:1}[k];return choice({prompt:'How many beats does this note get?',visual:'<div style="width:90px">'+symbolSVG(k)+'</div>',choices:[1,2,3,4].map(function(v){return {label:v,value:v}}),answer:b,explain:{w:'A whole note lasts 4 beats.',h:'A half note lasts 2 beats.',q:'A quarter note gets 1 beat.'}[k]})},
+    function(){return choice({prompt:'How many beats are these two eighth notes together?',visual:'<div style="width:120px">'+symbolSVG('ee')+'</div>',choices:[{label:'½',value:.5},{label:'1',value:1},{label:'2',value:2}],answer:1,explain:'Each eighth note is half a beat, so two make 1 beat: “ti-ti”.'})},
+    function(){return choice({prompt:'One eighth note lasts…',visual:'<div style="width:80px">'+symbolSVG('e')+'</div>',choices:[{label:'½ beat',value:.5},{label:'1 beat',value:1},{label:'8 beats',value:8}],answer:.5,explain:'Half a beat. The little flag makes it faster.'})},
+    function(){var k=pick(['wr','hr','qr']),b={wr:4,hr:2,qr:1}[k];return choice({prompt:'This rest is quiet for how many beats?',visual:'<div style="width:100px">'+symbolSVG(k)+'</div>',choices:[1,2,4].map(function(v){return {label:v,value:v}}),answer:b,explain:{wr:'The whole rest hangs down like it fell in a hole: 4 beats.',hr:'The half rest sits on the line like a hat: 2 beats.',qr:'The squiggly quarter rest is 1 beat of quiet.'}[k]})},
+    function(){var k=pick(['w','h','q']);var names={w:'whole',h:'half',q:'quarter'};return choice({prompt:'Which rest matches a '+names[k]+' note?',choices:shuffle(['wr','hr','qr']).map(function(r){return {html:symbolSVG(r),label:r,value:r}}),answer:k+'r',explain:'Whole rest hangs down, half rest sits up like a hat, quarter rest is a squiggle.',hint:'Whole rest = hole (hangs down). Half rest = hat (sits on top).'})},
+    function(){return choice({prompt:'Which note is longest?',choices:shuffle(['w','h','q','e']).map(function(r){return {html:symbolSVG(r),label:r,value:r}}),answer:'w',explain:'The whole note: 4 beats, no stem.'})}
+  ]);return Object.assign(q(),{skill:'values'})},
+  meter:function(){var q=pick([
+    function(){var m=pick([2,3,4]);return choice({prompt:'How many beats go in each bar of '+m+'/4?',visual:staffSVG({time:[m,4],notes:[]}),choices:[2,3,4].map(function(v){return {label:v,value:v}}),answer:m,explain:'The top number tells you: '+m+' beats in every bar.'})},
+    function(){return choice({prompt:'In 3/4, which note gets one beat?',choices:['w','h','q'].map(function(r){return {html:symbolSVG(r),label:r,value:r}}),answer:'q',explain:'The bottom 4 means the quarter note gets the beat.'})},
+    function(){var c=pick([[['h','q'],3],[['q','q','q','q'],4],[['q','q'],2],[['h','h'],4],[['q','h'],3],[['e','e','q'],2],[['w'],4]]);
+      var notes=c[0].map(function(t){return {n:'D4',d:t}});return choice({prompt:'Count the beats. Which time signature fits this bar?',visual:staffSVG({notes:notes,gap:40,end:true}),choices:[2,3,4].map(function(v){return {label:v+'/4',value:v}}),answer:c[1],explain:'The notes add up to '+c[1]+' beats, so '+c[1]+'/4.'})},
+    function(){var c=pick([[[4,4],['h','q'],'q'],[[4,4],['q'],'hq'],[[3,4],['q'],'h'],[[2,4],['e','e'],'q'],[[4,4],['h'],'h'],[[3,4],['h'],'q'],[[4,4],['q','q','q'],'q']]);
+      if(c[2]==='hq')c[2]='h_q';var ans=c[2]==='h_q'?'dot':c[2];
+      if(ans==='dot'){c=[[4,4],['h','q'],'q'];ans='q'}
+      var notes=c[1].map(function(t){return {n:'G4',d:t}});
+      return choice({prompt:'One note is missing. Which one finishes this '+c[0][0]+'/4 bar?',visual:staffSVG({time:c[0],notes:notes,gap:40,lead:0,extra:'',end:false})+'',choices:['w','h','q','e'].map(function(r){return {html:symbolSVG(r),label:r,value:r}}),answer:ans,explain:'The bar needs '+c[0][0]+' beats. It has '+RR.barBeats(c[1])+', so it needs '+RR.DUR[ans]+' more.'})},
+    function(){return choice({prompt:'The top number of a time signature tells you…',choices:[{label:'Beats in each bar',value:1},{label:'How loud to play',value:0},{label:'Which string',value:2}],answer:1,explain:'Top number = beats per bar. Bottom 4 = the quarter note gets the beat.'})}
+  ]);return Object.assign(q(),{skill:'meter'})},
+  tap:function(lv){var P={
+    1:[[[4,4],[['q','q','q','q'],['q','q','h']]],[[4,4],[['h','h'],['q','q','h']]],[[4,4],[['q','q','h'],['w']]]],
+    2:[[[4,4],[['q','qr','q','qr'],['q','q','h']]],[[3,4],[['q','q','q'],['h','q']]],[[2,4],[['q','q'],['h']]],[[4,4],[['h','q','q'],['q','qr','h']]]],
+    3:[[[4,4],[['e','e','q','q','q'],['e','e','e','e','h']]],[[3,4],[['e','e','q','q'],['h','qr']]],[[2,4],[['e','e','q'],['q','qr']]],[[4,4],[['q','e','e','h'],['e','e','q','hr']]]]};
+    var c=pick(P[lv||1]);return {type:'rhythm',meter:c[0],bars:c[1],bpm:lv===3?66:72,skill:'tap'}},
+  fingers:function(strs){strs=strs||['D','A'];var s=pick(strs),q=pick(['which','tap','read','which']),fs=['0','1','H2','3'];if(strs.lowTwo)fs=['1','L2','H2','3'];var f=pick(fs),n=RR.FING[s][f];
+    if(q==='which')return choice({prompt:'On the '+s+' string, which finger plays '+RR.pretty(n)+'?',choices:['0','1','H2','3'].map(function(x){return {label:x==='H2'?'2':x,sub:x==='0'?'open':x==='H2'?'high 2':'',value:x}}),answer:f,explain:RR.pretty(n)+' is '+RR.FNAME[f]+' on the '+s+' string.',after:function(){Snd.note(n,0.8)},skill:'fingers',hint:'Open, then each tape is one finger: '+['0','1','H2','3'].map(function(x){return RR.pretty(RR.FING[s][x])}).join(', ')+'.'});
+    if(q==='tap')return {type:'fbTap',prompt:'Tap where you play '+RR.pretty(n)+' on the '+s+' string.',s:s,f:f,explain:RR.pretty(n)+' = '+RR.FNAME[f]+'.',note:n,skill:'fingers'};
+    return choice({prompt:'This note is on the '+s+' string. Which finger plays it?',visual:staffSVG({notes:[{n:n,cls:'hl'}],gap:44}),choices:['0','1','H2','3'].map(function(x){return {label:x==='H2'?'2':x,sub:x==='0'?'open':'',value:x}}),answer:f,explain:'That’s '+RR.pretty(n)+': '+RR.FNAME[f]+'.',after:function(){Snd.note(n,0.8)},skill:'fingers'})},
+  accidentals:function(){var q=pick([
+    function(){var k=pick(['#','b','n']);var nm={'#':'sharp','b':'flat','n':'natural'};return choice({prompt:'Which one is a '+nm[k]+'?',choices:shuffle(['#','b','n']).map(function(a){return {html:symbolSVG(a),label:nm[a],value:a}}),answer:k,explain:'Sharp looks like a hashtag, flat looks like a little b, natural looks like a box with tails.'})},
+    function(){return choice({prompt:'A sharp makes a note…',choices:[{label:'a bit higher',sub:'one half step',value:1},{label:'a bit lower',value:0},{label:'louder',value:2}],answer:1,explain:'Sharp = up one half step. On the D string, F♯ is high 2, right next to 3.'})},
+    function(){return choice({prompt:'A flat makes a note…',choices:[{label:'a bit higher',value:0},{label:'a bit lower',sub:'one half step',value:1},{label:'longer',value:2}],answer:1,explain:'Flat = down one half step.'})},
+    function(){return choice({prompt:'What does a natural sign do?',visual:'<div style="width:70px">'+symbolSVG('n')+'</div>',choices:[{label:'Cancels a sharp or flat',value:1},{label:'Means pluck',value:0},{label:'Means rest',value:2}],answer:1,explain:'A natural takes away the sharp or flat. Back to plain!'})},
+    function(){var p=pick([['F4','F#4','D'],['C5','C#5','A']]);return choice({prompt:'Which sounds higher?',choices:[{label:RR.pretty(p[0]),value:0},{label:RR.pretty(p[1]),value:1}],answer:1,explain:RR.pretty(p[1])+' is a half step higher. On the '+p[2]+' string it’s high 2.',after:function(){Snd.note(p[0],0.6);Snd.note(p[1],0.8,Snd.ctx.currentTime+0.7)}})},
+    function(){var p=pick([['D','F4','L2'],['D','F#4','H2'],['A','C5','L2'],['A','C#5','H2']]);return choice({prompt:RR.pretty(p[1])+' on the '+p[0]+' string: low 2 or high 2?',visual:fingerboardSVG({max:200,dots:[]}),choices:[{label:'Low 2',sub:'next to 1',value:'L2'},{label:'High 2',sub:'next to 3',value:'H2'}],answer:p[2],explain:p[2]==='H2'?'Sharp notes here use high 2, snuggled up to 3.':'Natural F and C use low 2, snuggled up to 1.',after:function(){Snd.note(p[1],0.8)}})},
+    function(){var p=pick([['D','F4','L2'],['D','F#4','H2'],['A','C5','L2'],['A','C#5','H2']]);return {type:'fbTap',prompt:'Tap '+RR.FNAME[p[2]]+' for '+RR.pretty(p[1])+' on the '+p[0]+' string.',s:p[0],f:p[2],note:p[1],explain:p[2]==='L2'?'Low 2 sits close to 1st finger.':'High 2 sits close to 3rd finger.'}}
+  ]);return Object.assign(q(),{skill:'accidentals'})},
+  keysig:function(){var q=pick([
+    function(){var k=pick(['C','G','D']);return choice({prompt:'Which major key has this key signature?',visual:staffSVG({key:k,notes:[{},{}]}),choices:['C','G','D'].map(function(x){return {label:x+' major',value:x}}),answer:k,explain:{C:'No sharps or flats: C major.',G:'One sharp (F♯): G major.',D:'Two sharps (F♯ and C♯): D major.'}[k]})},
+    function(){var k=pick(['G','D']);return choice({prompt:'In '+k+' major, every F is played as…',choices:[{label:'F♯',value:1},{label:'F natural',value:0},{label:'F♭',value:2}],answer:1,explain:k+' major has F♯, so on the D string you use high 2.'})},
+    function(){var k=pick(['C','G','D']);return choice({prompt:'How many sharps does '+k+' major have?',choices:[0,1,2,3].map(function(v){return {label:v,value:v}}),answer:RR.KEYS[k].sig.length,explain:RR.KEYS[k].name+': '+(RR.KEYS[k].sig.length?RR.KEYS[k].sig.map(function(s){return RR.pretty(s+'4')}).join(' and '):'no sharps')+'.'})},
+    function(){var k=pick(['C','G','D']),s=pick(['D','A']);var t=RR.twoFor(k,s);return choice({prompt:'In '+k+' major, on the '+s+' string, is your 2nd finger low or high?',visual:staffSVG({key:k,notes:[{},{}]}),choices:[{label:'Low 2',value:'L2'},{label:'High 2',value:'H2'}],answer:t,explain:'The 2nd finger plays '+RR.pretty(RR.FING[s][t])+' here, so it’s '+(t==='H2'?'high 2.':'low 2.')})},
+    function(){return choice({prompt:'Where is a key signature written?',choices:[{label:'Right after the clef',value:1},{label:'At the very end',value:0},{label:'Under each note',value:2}],answer:1,explain:'Right after the clef, at the start of every line.'})}
+  ]);return Object.assign(q(),{skill:'keysig'})},
+  scale:function(k){k=k||pick(['D','G','C']);return {type:'scale',key:k,skill:'scale'}},
+  earHL:function(){var pool=['C3','D3','E3','F3','G3','A3','B3','C4','D4','E4','F#4','G4','A4','B4','C#5','D5'];var a=pick(pool),b;do{b=pick(pool)}while(Math.abs(RR.midi(a)-RR.midi(b))<3);var up=RR.midi(b)>RR.midi(a);
+    return choice({prompt:'Listen to two notes. Was the second one higher or lower?',sound:function(){var c=Snd.ensure();var t=c?c.currentTime:0;Snd.note(a,0.7,t);Snd.note(b,0.9,t+0.95)},choices:[{label:'Higher',sub:'up',value:1},{label:'Lower',sub:'down',value:0}],answer:up?1:0,explain:'The second note went '+(up?'up':'down')+'.',ear:true,skill:'earHL',two:true})},
+  earSame:function(){var pool=['G3','A3','B3','C4','D4','E4','F#4','G4','A4'];var a=pick(pool),same=rnd()<0.45,b=a;if(!same){do{b=pick(pool)}while(Math.abs(RR.midi(a)-RR.midi(b))<2)}
+    return choice({prompt:'Same note twice, or two different notes?',sound:function(){var c=Snd.ensure();var t=c?c.currentTime:0;Snd.note(a,0.7,t);Snd.note(b,0.9,t+0.95)},choices:[{label:'Same',value:1},{label:'Different',value:0}],answer:same?1:0,explain:same?'Both notes were the same.':'They were different notes.',ear:true,skill:'earSame',two:true})}
+};
+
+/* avoid repeating the same question back-to-back */
+(function(){var recent=[];Object.keys(G).forEach(function(k){var f=G[k];G[k]=function(a){var it,key;for(var t=0;t<10;t++){it=f(a);key=k+'|'+(it.prompt||'')+'|'+[it.target,it.answer,it.s,it.f,it.key,it.bars&&JSON.stringify(it.bars)].join(',');if(recent.indexOf(key)<0)break}
+  recent.push(key);if(recent.length>6)recent.shift();return it}})})();
+/* ================= Learn cards ================= */
+function learn(title,html,mood){return {type:'learn',title:title,html:html,mood:mood||'happy'}}
+var playTags=function(notes){return '<div class="factrow">'+notes.map(function(n){return '<button class="tag play" data-play="'+n[0]+'">'+n[1]+'</button>'}).join('')+'</div>'};
+
+/* ================= Levels ================= */
+function rep(gen,n,arg){var a=[];for(var i=0;i<n;i++)a.push(function(){return gen(arg)});return a}
+var LEVELS=[
+ {id:'L1',region:'Scroll Hill',title:'Hello, Viola',icon:'viola',c:'var(--maple)',items:function(){return [
+   learn('Meet your viola','<div class="art">'+violaSVG({labels:true})+'</div><p>The viola is a little bigger and a little deeper than a violin. Its voice is warm, like hot cocoa. Tap the names below to hear its four strings.</p>'+playTags([['C3','C string'],['G3','G string'],['D4','D string'],['A4','A string']])),
+   G.violaPart(),G.violaPart(),G.violaPart(),G.violaPart(),G.violaPart(),G.violaPart(),G.strings(),G.violaPart()]},
+   sticker:{name:'Maple Viola'}},
+ {id:'L2',region:'Scroll Hill',title:'Bow & Pluck',icon:'bow',c:'var(--pernambuco)',items:function(){return [
+   learn('Meet your bow','<div class="art">'+bowSVG({labels:true})+'</div><p>The <b>hair</b> is real horsehair. Before you play, turn the <b>screw</b> to tighten it, then swipe on some rosin (that’s me!).</p>'),
+   learn('Pizz, arco, and bow directions','<div class="row" style="gap:18px;align-items:flex-start"><div style="width:72px">'+symbolSVG('down')+'</div><p style="flex:1;min-width:200px"><b>Down-bow</b> — the bow travels from the frog to the tip.</p></div><div class="row" style="gap:18px;align-items:flex-start"><div style="width:72px">'+symbolSVG('up')+'</div><p style="flex:1;min-width:200px"><b>Up-bow</b> — from the tip back to the frog.</p></div><p><b>pizz.</b> means pluck the string with a finger. <b>arco</b> means use the bow again.</p><div class="factrow"><button class="tag play" data-pluck="D4">Hear pizz</button><button class="tag play" data-play="D4">Hear arco</button></div>'),
+   G.bowPart(),G.bowPart(),G.bowing(),G.bowing(),G.bowPart(),G.bowing(),G.bowing(),G.bowing()]},
+   sticker:{name:'Swish Bow'}},
+ {id:'L3',region:'Open String Meadow',title:'Four Open Strings',icon:'strings',c:'var(--tape-2)',items:function(){return [
+   learn('C, G, D, A','<div class="art">'+fingerboardSVG({max:230,low2:false})+'</div><p>From lowest to highest the strings are <b>C, G, D, A</b>. Try: <b>C</b>ats <b>G</b>o <b>D</b>ancing <b>A</b>lways. Each string is five notes higher than the one before.</p>'+playTags([['C3','C (lowest)'],['G3','G'],['D4','D'],['A4','A (highest)']])),
+   G.strings(),G.earString(2),G.strings(),G.earString(2),G.strings(),G.earString(4),G.strings(),G.earString(4)]},
+   sticker:{name:'Four Strings'}},
+ {id:'L4',region:'Open String Meadow',title:'Staff Paper',icon:'staff',c:'var(--spruce)',items:function(){return [
+   learn('The staff','<div class="art">'+staffSVG({showClef:false,notes:[{n:'F3',label:'line'},{n:'G3',label:'space'},{n:'A3',label:'line'},{n:'B3',label:'space'},{n:'C4',bar:true},{n:'E4'},{n:'G4'}],end:true,gap:40,aria:'staff with notes on lines and spaces'})+'</div><p>Music is written on a <b>staff</b>: 5 lines and 4 spaces. Count them from the <b>bottom</b>. Notes sit <b>on a line</b> (the line goes through them) or <b>in a space</b>. <b>Bar lines</b> cut the music into bars, and a <b>double bar</b> means the end.</p>'),
+   learn('Our clef: the alto clef','<div class="row" style="justify-content:center;gap:28px"><div style="width:110px;text-align:center">'+symbolSVG('alto')+'<b>Alto clef</b><br><small>violas!</small></div><div style="width:110px;text-align:center">'+symbolSVG('treble')+'<b>Treble clef</b><br><small>violins, flutes</small></div></div><p>Violas read the <b>alto clef</b>. Only a few instruments do. That makes you special! You’ll meet treble clef sometimes for really high notes.</p>'),
+   G.staff(),G.staff(),G.staff(),G.staff(),G.staff(),G.staff(),G.staff(),G.staff()]},
+   sticker:{name:'Staff Paper'}},
+ {id:'L5',region:'Open String Meadow',title:'The Alto Clef',icon:'alto',c:'var(--tape-1)',items:function(){return [
+   learn('The clef points to middle C','<div class="art">'+staffSVG({notes:[{n:'C4',cls:'hl',label:'middle C'}],gap:60})+'</div><p>See how the clef’s two curls meet at the <b>middle line</b>? That line is <b>middle C</b>. Every other note counts up or down from there.</p>'+playTags([['C4','Hear middle C']])),
+   learn('Lines and spaces','<div class="art">'+staffSVG({notes:ALTO_LINES.map(function(n){return {n:n,label:n[0]}}),gap:34})+'</div><div class="mnemo">Lines: <u>F</u>at <u>A</u>lley <u>C</u>ats <u>E</u>at <u>G</u>arbage</div><div class="art">'+staffSVG({notes:ALTO_SPACES.map(function(n){return {n:n,label:n[0]}}),gap:34})+'</div><div class="mnemo">Spaces: <u>G</u>iant <u>B</u>ears <u>D</u>ance <u>F</u>ast</div>'),
+   learn('Your open strings on the staff','<div class="art">'+staffSVG({notes:OPEN.map(function(n){return {n:n,label:n[0]+' string'}}),gap:56})+'</div><p><b>C</b> hangs under a little <b>ledger line</b>. <b>G</b> is in the bottom space. <b>D</b> is just above middle C. <b>A</b> floats above the top line.</p>'+playTags(OPEN.map(function(n){return [n,n[0]]}))),
+   G.altoRead('lines'),G.altoRead('lines'),G.altoRead('spaces'),G.altoRead('spaces'),G.altoRead('open'),G.altoRead('open'),G.altoRead('lines'),G.altoRead('open')]},
+   sticker:{name:'Alto Clef'}},
+ {id:'L6',region:'Rhythm River',title:'Note Lengths',icon:'note',c:'var(--tape-2)',items:function(){return [
+   learn('How long is a note?','<div class="row" style="justify-content:space-around;gap:6px">'+[['w','whole','4 beats'],['h','half','2 beats'],['q','quarter','1 beat'],['ee','2 eighths','½ + ½']].map(function(x){return '<div style="text-align:center;width:76px">'+symbolSVG(x[0])+'<b>'+x[1]+'</b><br><small>'+x[2]+'</small></div>'}).join('')+'</div><p>Rests are beats of quiet. Each note has a matching rest:</p><div class="row" style="justify-content:space-around;gap:6px">'+[['wr','whole rest','hangs in a hole'],['hr','half rest','sits like a hat'],['qr','quarter rest','squiggle'],['er','eighth rest','½ beat']].map(function(x){return '<div style="text-align:center;width:76px">'+symbolSVG(x[0])+'<b>'+x[1]+'</b><br><small>'+x[2]+'</small></div>'}).join('')+'</div>'),
+   G.values(),G.values(),G.values(),G.values(),G.values(),G.values(),G.values(),G.values()]},
+   sticker:{name:'Quarter Note'}},
+ {id:'L7',region:'Rhythm River',title:'Time Signatures',icon:'meter',c:'var(--spruce)',items:function(){return [
+   learn('The two numbers','<div class="art">'+staffSVG({time:[3,4],notes:[{n:'D4',d:'q'},{n:'D4',d:'q'},{n:'A4',d:'q',bar:true},{n:'A4',d:'h'},{n:'D4',d:'q',bar:true}],gap:36})+'</div><p>The <b>top number</b> says how many beats are in each bar. The <b>bottom 4</b> says the quarter note gets one beat.</p><div class="factrow"><span class="tag">4/4 — 1 2 3 4</span><span class="tag">3/4 — 1 2 3 (waltz!)</span><span class="tag">2/4 — 1 2 (march!)</span></div>'),
+   G.meter(),G.meter(),G.meter(),G.meter(),G.meter(),G.meter(),G.meter(),G.meter()]},
+   sticker:{name:'Waltz Time'}},
+ {id:'L8',region:'Rhythm River',title:'Tap Along',icon:'metronome',c:'var(--maple)',items:function(){return [
+   learn('Tap the rhythm','<p>Rosie counts you in: <b>1, 2, 3, 4</b>. Then tap the big drum on every <b>note</b>. Rests are quiet, so no tapping there. Watch the blue line slide across the music.</p><p class="sub">You can tap with your finger, click, or press the space bar. Tap <b>Listen</b> first if you want to hear it.</p>'),
+   G.tap(1),G.tap(1),G.tap(2),G.tap(2),G.tap(3)]},
+   sticker:{name:'Steady Beat'}},
+ {id:'L9',region:'Fingerboard Forest',title:'D String Fingers',icon:'tapes',c:'var(--tape-1)',items:function(){return [
+   learn('Your finger tapes','<div class="art">'+fingerboardSVG({max:260,hlString:'D',dots:[{s:'D',f:'0',label:'D'},{s:'D',f:'1',label:'E'},{s:'D',f:'H2',label:'F♯'},{s:'D',f:'3',label:'G'}]})+'</div><p>Teachers put little <b>tapes</b> on the fingerboard so you know where fingers go. On the <b>D string</b>: open D, 1 = E, 2 = F♯, 3 = G. This 2 sits up close to 3: we call it <b>high 2</b>.</p>'+playTags([['D4','0 D'],['E4','1 E'],['F#4','2 F♯'],['G4','3 G']])),
+   G.fingers(['D']),G.fingers(['D']),G.fingers(['D']),G.fingers(['D']),G.fingers(['D']),G.fingers(['D']),G.fingers(['D']),G.fingers(['D'])]},
+   sticker:{name:'Finger Tapes'}},
+ {id:'L10',region:'Fingerboard Forest',title:'A String Fingers',icon:'fhole',c:'var(--tape-low)',items:function(){return [
+   learn('Same shape, new string','<div class="art">'+fingerboardSVG({max:260,hlString:'A',dots:[{s:'A',f:'0',label:'A'},{s:'A',f:'1',label:'B'},{s:'A',f:'H2',label:'C♯'},{s:'A',f:'3',label:'D'}]})+'</div><p>Put the same finger shape on the <b>A string</b>: open A, 1 = B, high 2 = C♯, 3 = D. Play D string then A string and you’ve played the <b>D major scale</b>!</p>'+playTags([['A4','0 A'],['B4','1 B'],['C#5','2 C♯'],['D5','3 D']])),
+   G.fingers(['A']),G.fingers(['A']),G.fingers(['A']),G.fingers(['D','A']),G.fingers(['A']),G.fingers(['D','A']),G.fingers(['A']),G.fingers(['D','A'])]},
+   sticker:{name:'F-Hole'}},
+ {id:'L11',region:'Fingerboard Forest',title:'Sharps & Flats',icon:'sharp',c:'var(--tape-2)',items:function(){return [
+   learn('Sharp, flat, natural','<div class="row" style="justify-content:space-around">'+[['#','sharp','a half step higher'],['b','flat','a half step lower'],['n','natural','back to plain']].map(function(x){return '<div style="text-align:center;width:96px"><div style="width:44px;margin:auto">'+symbolSVG(x[0])+'</div><b>'+x[1]+'</b><br><small>'+x[2]+'</small></div>'}).join('')+'</div><p>A half step is the smallest step: the very next note. That’s why your 2nd finger moves! <b>F♯</b> uses <b>high 2</b> (close to 3). <b>F natural</b> uses <b>low 2</b> (close to 1).</p><div class="art">'+fingerboardSVG({max:230,hlString:'D',dots:[{s:'D',f:'L2',label:'F',color:'var(--tape-low)'},{s:'D',f:'H2',label:'F♯'}]})+'</div>'+playTags([['F4','F (low 2)'],['F#4','F♯ (high 2)']])),
+   G.accidentals(),G.accidentals(),G.accidentals(),G.accidentals(),G.accidentals(),G.accidentals(),G.accidentals(),G.accidentals()]},
+   sticker:{name:'Sharp Shooter'}},
+ {id:'L12',region:'Fingerboard Forest',title:'G & C Strings',icon:'scroll',c:'var(--pernambuco)',items:function(){return [
+   learn('The deep strings','<div class="art">'+fingerboardSVG({max:260,dots:[{s:'C',f:'0',label:'C'},{s:'C',f:'1',label:'D'},{s:'C',f:'H2',label:'E'},{s:'C',f:'3',label:'F'},{s:'G',f:'0',label:'G'},{s:'G',f:'1',label:'A'},{s:'G',f:'H2',label:'B'},{s:'G',f:'3',label:'C'}]})+'</div><p><b>G string:</b> G, A, B, C. <b>C string:</b> C, D, E, F. Both use high 2. The low notes hang below the staff with ledger lines.</p>'+playTags([['C3','C'],['D3','D'],['E3','E'],['F3','F'],['G3','G'],['A3','A'],['B3','B'],['C4','C']])),
+   G.fingers(['G']),G.fingers(['C']),G.fingers(['G']),G.fingers(['C']),G.fingers(['G','C']),G.altoRead('ledger'),G.fingers(['G','C']),G.fingers(['C','G','D','A'])]},
+   sticker:{name:'Curly Scroll'}},
+ {id:'L13',region:'Key Peaks',title:'Note Reading Quest',icon:'notes',c:'var(--spruce)',items:function(){return [
+   learn('All the notes so far','<div class="art">'+staffSVG({notes:READ_ALL.map(function(n){return {n:n,label:n[0]}}),gap:22})+'</div><p>From low C (your C string) all the way up to B on the A string. Find middle C first, then count.</p>'),
+   G.altoRead('all'),G.altoRead('all'),G.altoRead('ledger'),G.altoRead('all'),G.altoRead('all'),G.altoRead('all'),G.altoRead('ledger'),G.altoRead('all'),G.altoRead('all'),G.altoRead('all')]},
+   sticker:{name:'Sharp Eyes'}},
+ {id:'L14',region:'Key Peaks',title:'Key Signatures',icon:'key',c:'var(--tape-1)',items:function(){return [
+   learn('Sharps at the start','<div class="row" style="justify-content:space-around;gap:8px">'+['C','G','D'].map(function(k){return '<div style="text-align:center;width:120px">'+staffSVG({key:k,notes:[],minW:80})+'<b>'+k+' major</b><br><small>'+(k==='C'?'no sharps':k==='G'?'F♯':'F♯ and C♯')+'</small></div>'}).join('')+'</div><p>A <b>key signature</b> sits right after the clef. It tells you which notes are sharp for the <b>whole piece</b>, so you don’t need a ♯ on every note.</p>'),
+   G.keysig(),G.keysig(),G.keysig(),G.keysig(),G.keysig(),G.keysig(),G.keysig(),G.keysig()]},
+   sticker:{name:'Key Keeper'}},
+ {id:'L15',region:'Key Peaks',title:'Scale Builder',icon:'stairs',c:'var(--maple)',items:function(){return [
+   learn('Whole steps and half steps','<div class="art">'+keysSVG(4,[RR.midi('D4'),RR.midi('E4'),RR.midi('F#4'),RR.midi('G4'),RR.midi('A4'),RR.midi('B4'),RR.midi('C#5'),RR.midi('D5')])+'</div><p>A major scale climbs 8 notes with this pattern:</p><div class="mnemo">W – W – <u>H</u> – W – W – W – <u>H</u></div><p><b>W</b> = whole step (skip one key). <b>H</b> = half step (the very next key). Let’s build some scales!</p>'+playTags([['D4','D'],['E4','E'],['F#4','F♯'],['G4','G'],['A4','A'],['B4','B'],['C#5','C♯'],['D5','D']])),
+   G.scale('D'),G.scale('G'),G.scale('C')]},
+   sticker:{name:'Stair Climber'}},
+ {id:'L16',region:'Key Peaks',title:'Ear Tower',icon:'ear',c:'var(--tape-3)',items:function(){return [
+   learn('Listen like a musician','<p>Close your eyes if you like. Tap <b>Play again</b> as many times as you want. Good musicians listen a lot!</p>'),
+   G.earHL(),G.earHL(),G.earSame(),G.earSame(),G.earString(4),G.earHL(),G.earSame(),G.earString(4),G.earHL()]},
+   sticker:{name:'Golden Ear'}},
+ {id:'L17',region:'Recital Hall',title:'Grand Recital',icon:'trophy',c:'var(--rosin)',items:function(){return [
+   learn('Your recital!','<p>Everything you’ve learned, all mixed up. Take a bow when you’re done!</p>','cheer'),
+   G.violaPart(),G.altoRead('all'),G.values(),G.fingers(['D','A','G']),G.keysig(),G.earHL(),G.meter(),G.accidentals(),G.tap(2),G.altoRead('ledger'),G.bowing(),G.scale()]},
+   sticker:{name:'Recital Star'}}
+];
+var SKILLS=[
+ {grp:'The instrument',id:'parts',name:'Viola & bow parts',d:'Tap the scroll, bridge, frog…',icon:'viola',c:'var(--maple)',gen:function(){return rnd()<0.6?G.violaPart():G.bowPart()}},
+ {grp:'The instrument',id:'bowing',name:'Bowing & pizz',d:'Down-bow, up-bow, pizz, arco',icon:'bow',c:'var(--pernambuco)',gen:G.bowing},
+ {grp:'The instrument',id:'strings',name:'Open strings',d:'C, G, D, A',icon:'strings',c:'var(--tape-2)',gen:G.strings},
+ {grp:'Reading',id:'staff',name:'Staff & bar lines',d:'Lines, spaces, bars',icon:'staff',c:'var(--spruce)',gen:G.staff},
+ {grp:'Reading',id:'altoRead',name:'Alto clef notes',d:'Low C up to B',icon:'alto',c:'var(--tape-1)',gen:function(){return G.altoRead(pick(['lines','spaces','open','all','ledger']))}},
+ {grp:'Reading',id:'keysig',name:'Key signatures',d:'C, G and D major',icon:'key',c:'var(--tape-1)',gen:G.keysig},
+ {grp:'Reading',id:'accidentals',name:'Sharps, flats, naturals',d:'And low 2 vs high 2',icon:'sharp',c:'var(--tape-2)',gen:G.accidentals},
+ {grp:'Rhythm',id:'values',name:'Note & rest lengths',d:'Whole, half, quarter, eighth',icon:'note',c:'var(--tape-2)',gen:G.values},
+ {grp:'Rhythm',id:'meter',name:'Time signatures',d:'4/4, 3/4, 2/4',icon:'meter',c:'var(--spruce)',gen:G.meter},
+ {grp:'Rhythm',id:'tap',name:'Tap the rhythm',d:'Keep the beat',icon:'metronome',c:'var(--maple)',gen:function(){return G.tap(1+ri(3))},n:4},
+ {grp:'Fingers',id:'fingers',name:'Finger notes',d:'All four strings, first position',icon:'tapes',c:'var(--tape-1)',gen:function(){return G.fingers(['C','G','D','A'])}},
+ {grp:'Fingers',id:'scale',name:'Scale builder',d:'D, G and C major',icon:'stairs',c:'var(--maple)',gen:G.scale,n:2},
+ {grp:'Ears',id:'earString',name:'Which string?',d:'Hear an open string',icon:'strings',c:'var(--tape-3)',gen:function(){return G.earString(4)}},
+ {grp:'Ears',id:'earHL',name:'Higher or lower?',d:'Two notes',icon:'ear',c:'var(--tape-3)',gen:G.earHL},
+ {grp:'Ears',id:'earSame',name:'Same or different?',d:'Two notes',icon:'ear',c:'var(--spruce)',gen:G.earSame}
+];
+var SKILL_BY={};SKILLS.forEach(function(s){SKILL_BY[s.id]=s});
+var LEVEL_SKILLS={L1:['parts'],L2:['parts','bowing'],L3:['strings','earString'],L4:['staff'],L5:['altoRead'],L6:['values'],L7:['meter'],L8:['tap'],L9:['fingers'],L10:['fingers'],L11:['accidentals'],L12:['fingers'],L13:['altoRead'],L14:['keysig'],L15:['scale'],L16:['earHL','earSame'],L17:[]};
+
+var EXTRA_STICKERS=[
+ {id:'gold3',name:'Golden Rosin',icon:'rosie',c:'var(--rosin)',how:'Get 3 stars on 3 levels'},
+ {id:'daily1',name:'Morning Tune-Up',icon:'sun',c:'var(--tape-low)',how:'Finish a daily challenge'},
+ {id:'daily5',name:'Sunny Five',icon:'sun',c:'var(--maple)',how:'Finish 5 daily challenges'},
+ {id:'streak3',name:'Spruce Sprout',icon:'sprout',c:'var(--tape-3)',how:'Play 3 days in a row'},
+ {id:'streak7',name:'Spruce Tree',icon:'spruce',c:'var(--spruce)',how:'Play 7 days in a row'},
+ {id:'combo10',name:'Ten in a Row',icon:'star',c:'var(--tape-1)',how:'Get 10 right in a row'},
+ {id:'practice5',name:'Practice Pal',icon:'eighths',c:'var(--tape-2)',how:'Finish 5 practice rounds'},
+ {id:'mic1',name:'Real Viola!',icon:'mic',c:'var(--pernambuco)',how:'Play a note on your viola',micOnly:true}
+];
+function allStickers(){return LEVELS.map(function(l,i){return {id:l.id,name:l.sticker.name,icon:l.icon,c:l.c,how:'Finish “'+l.title+'”'}}).concat(EXTRA_STICKERS.filter(function(s){return !s.micOnly||Mic.available}))}
+
+/* ================= Progress helpers ================= */
+function totalStars(){var t=0;for(var k in S.levels)t+=S.levels[k].stars||0;return t}
+function unlocked(i){return i===0||!!(S.levels[LEVELS[i-1].id]&&S.levels[LEVELS[i-1].id].stars)}
+function nextIndex(){for(var i=0;i<LEVELS.length;i++)if(!(S.levels[LEVELS[i].id]&&S.levels[LEVELS[i].id].stars))return i;return -1}
+function markPlayed(){var t=today(),y=today(new Date(Date.now()-864e5));if(S.streak.last===t)return;S.streak.count=(S.streak.last===y)?S.streak.count+1:1;S.streak.last=t;S.streak.best=Math.max(S.streak.best||0,S.streak.count)}
+function streakNow(){var t=today(),y=today(new Date(Date.now()-864e5));return (S.streak.last===t||S.streak.last===y)?S.streak.count:0}
+function award(id){if(S.stickers[id])return null;S.stickers[id]=today();var st=allStickers().filter(function(s){return s.id===id})[0];return st||null}
+function checkExtras(){var got=[],threes=0;for(var k in S.levels)if(S.levels[k].stars===3)threes++;
+  if(threes>=3)got.push(award('gold3'));if(S.daily.count>=1)got.push(award('daily1'));if(S.daily.count>=5)got.push(award('daily5'));
+  if(S.streak.count>=3)got.push(award('streak3'));if(S.streak.count>=7)got.push(award('streak7'));if((S.bestCombo||0)>=10)got.push(award('combo10'));if((S.practiceRounds||0)>=5)got.push(award('practice5'));
+  return got.filter(Boolean)}
+function stat(skill,ok){if(!skill)return;var s=S.stats[skill]||(S.stats[skill]={r:0,t:0});s.t++;if(ok)s.r++}
+function refreshChips(){$('#chip-stars').innerHTML='<svg viewBox="0 0 24 24"><use href="#ico-star"/></svg>'+totalStars()+'<span class="lbl">stars</span>';
+  $('#chip-streak').innerHTML='<svg viewBox="0 0 24 24"><use href="#ico-sprout"/></svg>'+streakNow()+'<span class="lbl">'+(streakNow()===1?'day':'days')+'</span>';
+  $('#chip-stickers').innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="var(--white)"/><circle cx="50" cy="50" r="36" fill="var(--tape-1)"/>'+icon('star')+'</svg>'+Object.keys(S.stickers).length+'<span class="lbl">stickers</span>';
+  $('#chip-practice').innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="var(--tape-3)"/>'+icon('metronome')+'</svg><span class="lbl">Practice</span>'}
+
+/* ================= Router ================= */
+var cleanup=null;
+function go(name,arg){if(cleanup){try{cleanup()}catch(e){}cleanup=null}
+  window.scrollTo(0,0);refreshChips();
+  ({map:showMap,level:startLevel,stickers:showStickers,practice:showPractice,parent:showParent,daily:startDaily,skill:startSkill,mic:showMic})[name](arg);
+  var h=screen.querySelector('h1,h2,.prompt');if(h&&name!=='map'){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.getAttribute('data-go'),t.getAttribute('data-arg'))}
+  var p=e.target.closest('[data-play]');if(p){Snd.note(p.getAttribute('data-play'),1.0)}
+  var q=e.target.closest('[data-pluck]');if(q){Snd.pluck(RR.freq(q.getAttribute('data-pluck')))}});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+/* ================= Map ================= */
+var GREET=['Ready to make some music?','Let’s rosin up and go!','Your viola missed you!','Every day a little better. That’s how musicians grow.','I saved you a spot on the road!'];
+function showMap(){var ni=nextIndex(),nm=S.name?(', '+esc(S.name)):'';
+  var first=!S.introSeen;
+  var msg=first?'Hi! I’m <b>Rosie</b>, a little cake of rosin. I help bows sing! Let’s walk the Rosin Road and learn your viola together.':
+    (ni<0?'You finished the whole road! Replay any stop for more stars, or try Practice.':pick(GREET)+' Next stop: <b>'+esc(LEVELS[ni].title)+'</b>.');
+  var dDone=S.daily.date===today();
+  var html='<div class="hello fadein"><div class="guide">'+rosie(first?'cheer':'happy')+'<div class="bubble"><p>'+(nm&&!first?'Hi'+nm+'! ':'')+msg+'</p>'+
+    (first?'<div class="row" style="margin-top:10px"><label for="player-name" class="sr">Your name</label><input type="text" id="player-name" placeholder="Your name (optional)" autocomplete="off" maxlength="20"><button class="btn go small" id="hello-go">Let’s go!</button></div>':'')+'</div></div>'+
+    '<div class="daily'+(dDone?' done':'')+'"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--white)"/><circle cx="50" cy="50" r="40" fill="var(--tape-low)"/>'+icon('sun')+'</svg>'+
+    '<h2>Daily Tune-Up</h2><p>'+(dDone?'Done for today! Come back tomorrow for a new one.':'Five quick questions, new every day.')+'</p>'+
+    (dDone?'':'<button class="btn go" data-go="daily">Start today’s</button>')+'</div></div>';
+  /* road */
+  var gapY=124,top=40,xs=[24,52,78,52],pts=[],regions=[],y=top,lastR=null;
+  LEVELS.forEach(function(l,i){if(l.region!==lastR){if(i)y+=22;regions.push({name:l.region,y:y-8});y+=46;lastR=l.region}pts.push({x:xs[i%4],y:y+30});y+=gapY});
+  var H=y+10,d='M'+pts[0].x+' '+pts[0].y;for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],my=(a.y+b.y)/2;d+=' C'+a.x+' '+my+' '+b.x+' '+my+' '+b.x+' '+b.y}
+  html+='<div class="road" style="height:'+H+'px"><svg class="path" viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="var(--maple-3)" stroke-width="14" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="var(--string)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>';
+  regions.forEach(function(r){html+='<div class="region" style="top:'+r.y+'px"><span>'+r.name+'</span></div>'});
+  LEVELS.forEach(function(l,i){var u=unlocked(i),rec=S.levels[l.id],st=rec?rec.stars:0,isNext=i===ni;
+    html+='<button class="stop'+(u?'':' locked')+(isNext?' next':'')+'" style="left:'+pts[i].x+'%;top:'+pts[i].y+'px" '+(u?'data-go="level" data-arg="'+i+'"':'aria-disabled="true"')+' aria-label="'+esc(l.title)+(u?', '+st+' stars':', locked')+'">'+
+      (isNext?rosie('happy','you'):'')+'<span class="stone">'+(u?(i+1):'<svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>')+'</span><span class="nm">'+esc(l.title)+'</span><span class="st">'+(u?starsRow(st):'')+'</span></button>'});
+  html+='</div><div class="mapfoot"><p class="sub">Each stop takes about 2 minutes. Tap a glowing stone to play.</p>'+holdButton()+'</div>';
+  screen.innerHTML=html;wireHold();
+  if(first){var b=$('#hello-go'),inp=$('#player-name');var fin=function(){S.name=(inp.value||'').trim().slice(0,20);S.introSeen=true;save();Snd.ensure();Snd.fanfare();go('level',0)};b.onclick=fin;inp.onkeydown=function(e){if(e.key==='Enter')fin()}}
+  var nx=screen.querySelector('.stop.next');if(nx&&!first&&nx.getBoundingClientRect().top>window.innerHeight)setTimeout(function(){},0);
+}
+function holdButton(){return '<button class="holdbtn" id="hold-parent" aria-label="Grown-ups: press and hold to open the parent corner"><span class="fill"></span><span>Grown-ups: press &amp; hold</span></button>'}
+function wireHold(){var b=$('#hold-parent');if(!b)return;var t0=0,raf=0,fill=b.querySelector('.fill'),DUR=1600;
+  function step(){var p=Math.min(1,(performance.now()-t0)/DUR);fill.style.transform='scaleX('+p+')';if(p>=1){stop();go('parent');return}raf=requestAnimationFrame(step)}
+  function start(e){if(e.type==='keydown'&&(e.repeat||(e.key!=='Enter'&&e.key!==' ')))return;e.preventDefault();t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(step)}
+  function stop(){cancelAnimationFrame(raf);fill.style.transform='scaleX(0)'}
+  b.addEventListener('pointerdown',start);b.addEventListener('pointerup',stop);b.addEventListener('pointerleave',stop);b.addEventListener('pointercancel',stop);
+  b.addEventListener('keydown',start);b.addEventListener('keyup',stop);b.addEventListener('contextmenu',function(e){e.preventDefault()})}
+
+/* ================= Runner ================= */
+var Test={};window.__rr=Test;
+function runItems(cfg){/* cfg: {title, items, onDone(score), skillIcon} */
+  var items=cfg.items,qi=0,qCount=items.filter(function(i){return i.type!=='learn'}).length,first=0,combo=0,idx=0,doneQ=0;
+  function progress(){var s='';var k=0;items.forEach(function(it,i){if(it.type==='learn')return;s+='<i class="'+(i<idx?'d':i===idx?'c':'')+'"></i>';k++});return s}
+  function frame(inner){screen.innerHTML='<div class="playtop"><button class="back" data-go="'+(cfg.back||'map')+'" aria-label="Back to map"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ttl">'+esc(cfg.title)+'</div><div class="prog" aria-label="progress">'+progress()+'</div><div class="combo" id="combo">'+(combo>=3?combo+'×':'')+'</div></div><div class="stage fadein" id="stage">'+inner+'</div>'}
+  function next(){idx++;if(idx>=items.length){cfg.onDone({first:first,total:qCount});return}show()}
+  function show(){var it=items[idx];if(typeof it==='function')it=items[idx]=it();
+    if(it.type==='learn'){frame('<div class="learn"><div class="guide">'+rosie(it.mood)+'<div class="bubble"><h2 style="font-size:24px">'+it.title+'</h2></div></div>'+it.html+'<div class="row"><button class="btn go" id="lnext">'+(idx+1<items.length&&items[idx+1].type==='learn'?'Next':'I’m ready!')+'</button></div></div>');
+      $('#lnext').onclick=next;Test.solve=next;return}
+    var tries=0,api={
+      correct:function(msg){var firstTry=tries===0;if(firstTry){first++;combo++;S.bestCombo=Math.max(S.bestCombo||0,combo)}else combo=0;stat(it.skill,firstTry);doneQ++;Snd.chime(true);
+        var c=$('#combo');if(c)c.textContent=combo>=3?combo+'×':'';
+        var word=combo>=3&&firstTry?(combo+' in a row! '+pick(COMBO_WORDS)):pick(COMBO_WORDS);
+        feedback('good','<b>'+word+'</b>'+(msg||it.explain||''),true);say(word);},
+      wrong:function(hint){tries++;Snd.chime(false);var st=$('#stage');if(st){st.classList.remove('wob');void st.offsetWidth;st.classList.add('wob')}
+        feedback('oops','<b>'+pick(OOPS_WORDS)+'</b>'+(tries>=2&&it.reveal?'Here’s the answer, glowing. Tap it!':(hint||it.hint||'Try another one.')),false);if(tries>=2&&it.reveal)it.reveal()},
+      markMiss:function(){tries++},
+      get tries(){return tries}};
+    frame(renderItem(it));wireItem(it,api);
+  }
+  function feedback(kind,html,cont){var f=$('#fb');if(!f)return;f.className='feedback '+kind;f.hidden=false;f.innerHTML=rosie(kind==='good'?'cheer':'think')+'<div class="msg">'+html+'</div>'+(cont?'<button class="btn go" id="fbnext">Next →</button>':'');
+    if(!cont){try{f.scrollIntoView({block:'nearest'})}catch(e){}}
+    if(cont){var b=$('#fbnext');b.onclick=next;Test.solve=next;try{b.focus({preventScroll:true})}catch(e){};f.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+  show();
+}
+function renderItem(it){var h='';
+  if(it.type==='choice'){h+='<p class="prompt">'+it.prompt+'</p>';if(it.visual)h+='<div class="visual">'+it.visual+'</div>';
+    if(it.sound)h+='<button class="btn sp playbtn" id="replay"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Play again</button>';
+    var two=it.choices.length===2||it.two;h+='<div class="choices'+(two?' two':'')+'">'+it.choices.map(function(c,i){return '<button class="opt" data-i="'+i+'"'+(c.html?' aria-label="'+esc(c.label)+'"':'')+'>'+(c.html?c.html:'<span class="stk">'+esc(c.label)+(c.sub?'<small>'+esc(c.sub)+'</small>':'')+'</span>')+'</button>'}).join('')+'</div>'}
+  else if(it.type==='tapPart'){h+='<p class="prompt">'+it.prompt+'</p><div class="visual tall">'+(it.which==='viola'?violaSVG({tap:true}):bowSVG({tap:true}))+'</div>'}
+  else if(it.type==='fbTap'){h+='<p class="prompt">'+it.prompt+'</p><div class="visual tall">'+fingerboardSVG({tap:true,fingers:it.fingers,hlString:null})+'</div>'}
+  else if(it.type==='rhythm'){var L=rhythmLayout(it.bars,it.meter);it._L=L;h+='<p class="prompt">Tap along in '+it.meter[0]+'/'+it.meter[1]+'</p><p class="sub">Tap on every note. Rests are quiet.</p><div class="rh"><div class="visual">'+L.svg+'</div><div class="beats" id="beats">'+new Array(it.meter[0]+1).join('<i></i>')+'</div><div class="count" id="count" aria-live="polite"></div><button class="pad" id="pad" disabled>TAP</button><div class="row" style="justify-content:center"><button class="btn sp" id="rh-listen">Listen</button><button class="btn go" id="rh-go">I’m ready</button></div></div>'}
+  else if(it.type==='scale'){h+='<p class="prompt">Build the '+RR.KEYS[it.key].name+' scale</p><p class="sub" id="sc-sub"></p><div class="visual" id="sc-staff"></div><div class="visual" id="sc-keys"></div><div class="choices two" id="sc-opts"></div>'}
+  return h+'<div id="fb" class="feedback" hidden></div>'}
+function wireItem(it,api){var st=$('#stage');
+  if(it.type==='choice'){var done=false,btns=$$('.opt',st);
+    it.reveal=function(){btns.forEach(function(b){if(it.choices[+b.dataset.i].value===it.answer)b.classList.add('show')})};
+    btns.forEach(function(b){b.onclick=function(){if(done||b.classList.contains('no'))return;var c=it.choices[+b.dataset.i];
+      if(c.value===it.answer){done=true;btns.forEach(function(x){x.classList.remove('show')});b.classList.add('yes');api.correct();if(it.after)setTimeout(it.after,250)}else{b.classList.add('no');api.wrong()}}});
+    Test.solve=function(){btns.filter(function(b){return it.choices[+b.dataset.i].value===it.answer})[0].click()};
+    Test.miss=function(){var w=btns.filter(function(b){return it.choices[+b.dataset.i].value!==it.answer&&!b.classList.contains('no')})[0];if(w)w.click()};
+    if(it.sound){var r=$('#replay');r.onclick=function(){it.sound()};setTimeout(function(){if(document.body.contains(r))it.sound()},350)}}
+  else if(it.type==='tapPart'){var done2=false,hs=$$('.hot',st);
+    it.reveal=function(){hs.forEach(function(h){if(h.dataset.part===it.target)h.classList.add('show')})};
+    hs.forEach(function(h){h.addEventListener('click',function(e){e.stopPropagation();if(done2)return;var p=h.dataset.part;
+      if(p===it.target||(it.target==='strings'&&p==='fingerboard')||(it.target==='fingerboard'&&p==='strings')){done2=true;h.classList.remove('show');h.classList.add('yes');api.correct()}else{hs.forEach(function(x){x.classList.remove('no')});h.classList.add('no');var nm=(it.which==='viola'?VIOLA_PARTS:BOW_PARTS)[p].n;api.wrong('That’s the '+nm+'. Look for the '+(it.which==='viola'?VIOLA_PARTS:BOW_PARTS)[it.target].n+'.')}})});
+    Test.solve=function(){hs.filter(function(h){return h.dataset.part===it.target})[0].dispatchEvent(new MouseEvent('click',{bubbles:true}))}}
+  else if(it.type==='fbTap'){var done3=false,sp=$$('.spot',st);var tm=RR.midi(RR.FING[it.s][it.f]);
+    it.reveal=function(){sp.forEach(function(x){if(x.dataset.s===it.s&&x.dataset.f===it.f)x.classList.add('show')})};
+    sp.forEach(function(x){x.addEventListener('click',function(){if(done3)return;var n=RR.FING[x.dataset.s][x.dataset.f];Snd.note(n,0.7);
+      if(x.dataset.s===it.s&&x.dataset.f===it.f){done3=true;x.classList.remove('show');x.classList.add('yes');api.correct()}
+      else{x.classList.add('no');api.wrong(x.dataset.s!==it.s?'That’s the '+x.dataset.s+' string. Find the '+it.s+' string.':'That spot is '+RR.pretty(n)+'. '+(RR.midi(n)<tm?'Go a little lower down the fingerboard (toward the bridge).':'Go a little closer to the scroll.'))}})});
+    Test.solve=function(){sp.filter(function(x){return x.dataset.s===it.s&&x.dataset.f===it.f})[0].dispatchEvent(new MouseEvent('click',{bubbles:true}))}}
+  else if(it.type==='rhythm')wireRhythm(it,api);
+  else if(it.type==='scale')wireScale(it,api);
+}
+
+/* ---- rhythm tap ---- */
+function wireRhythm(it,api){var L=it._L,pad=$('#pad'),ph=$('#ph'),dots=$$('#beats i'),cnt=$('#count'),bpm=it.bpm,beat=60/bpm,meterN=it.meter[0],running=false,taps=[],raf=0,attempts=0,startT=0,tmr=null;
+  var onsets=L.marks.filter(function(m){return !m.rest});
+  function clock(){var c=Snd.ctx;return c&&c.state==='running'?c.currentTime:performance.now()/1000}
+  function xAt(b){var ms=L.marks;if(b<=ms[0].beat)return ms[0].x-10;for(var i=0;i<ms.length;i++){var a=ms[i],nb=ms[i+1];var end=nb?nb.beat:L.total,ex=nb?nb.x:L.W-12;if(b<end)return a.x+(ex-a.x)*(b-a.beat)/(end-a.beat)}return L.W-12}
+  function run(listen){if(running)return;Snd.ensure();running=true;taps=[];$$('.rn',$('#stage')).forEach(function(g){g.classList.remove('gd','ms')});
+    $('#rh-go').disabled=$('#rh-listen').disabled=true;pad.disabled=listen;
+    var lat=0;var c=Snd.ctx;if(c&&c.state==='running'){lat=(c.outputLatency||0)+(c.baseLatency||0)}
+    startT=clock()+0.25;var total=meterN+L.total;
+    if(c&&c.state==='running'){for(var b=0;b<total;b++)Snd.tick(startT+b*beat,b%meterN===0);if(listen)onsets.forEach(function(o){Snd.pluck(RR.freq('D4'),startT+(meterN+o.beat)*beat,0.55)})}
+    it._lat=lat;
+    function loop(){var t=clock(),bt=(t-startT)/beat;if(bt>=0){var bi=Math.floor(bt)%meterN;dots.forEach(function(d,i){d.className=(i===bi&&(bt-Math.floor(bt))<0.35?'on':'')+(i===0?' one':'')});
+        if(bt<meterN){cnt.textContent=listen?'Listen… '+(Math.floor(bt)+1):(Math.floor(bt)+1)+(Math.floor(bt)===meterN-1?' — go!':'');ph.setAttribute('opacity','0')}
+        else{cnt.textContent=listen?'Listen…':'Tap!';var x=xAt(bt-meterN);ph.setAttribute('x1',x);ph.setAttribute('x2',x);ph.setAttribute('opacity','1')}}
+      if(bt<total+0.4)raf=requestAnimationFrame(loop);else finish(listen)}
+    raf=requestAnimationFrame(loop)}
+  function finish(listen){running=false;pad.disabled=true;ph.setAttribute('opacity','0');dots.forEach(function(d,i){d.className=i===0?'one':''});$('#rh-go').disabled=$('#rh-listen').disabled=false;
+    if(listen){cnt.textContent='Your turn when you’re ready!';return}
+    var res=judge(taps);attempts++;
+    res.marks.forEach(function(m,i){var g=$('.rn[data-i="'+L.marks.indexOf(onsets[i])+'"]');if(g)g.classList.add(m?'gd':'ms')});
+    if(res.pass){cnt.textContent='';$('#rh-go').hidden=true;$('#rh-listen').hidden=true;
+      api.correct((res.hits===onsets.length?'Every note right on the beat! ':'You hit '+res.hits+' of '+onsets.length+' notes. ')+'Green notes were right on time.')}
+    else{cnt.textContent='';$('#rh-go').textContent='Try again';
+      var tip=res.extra>2?'Rests are quiet, so no taps there.':res.hits===0?'Wait for “go!” then tap with the blue line.':'Watch the blue line and tap as it reaches each note.';
+      if(attempts>=3){$('#rh-go').hidden=true;$('#rh-listen').hidden=true;forced=true;api.correct('That one was tricky! You kept trying, and that’s what musicians do. We’ll practise it again later.')}
+      else api.wrong(tip+' Orange notes were missed.')}}
+  var forced=false;
+  function judge(taps){var lat=it._lat||0,W=Math.min(0.26,Math.max(0.16,0.3*beat)),used={},marks=onsets.map(function(){return false}),hits=0;
+    onsets.forEach(function(o,i){var tt=startT+(meterN+o.beat)*beat,best=-1,bd=9;taps.forEach(function(t,j){if(used[j])return;var d=Math.abs(t-lat-tt);if(d<bd){bd=d;best=j}});if(best>=0&&bd<=W){used[best]=1;marks[i]=true;hits++}});
+    var extra=taps.length-hits;return {hits:hits,extra:extra,marks:marks,pass:hits>=Math.ceil(onsets.length*0.75)&&extra<=Math.max(2,Math.floor(onsets.length/2))}}
+  it._judge=judge;
+  function tap(e){if(e)e.preventDefault();if(!running||pad.disabled)return;taps.push(clock());Snd.pluck(RR.freq('D4'),0,0.5);pad.classList.add('hit');setTimeout(function(){pad.classList.remove('hit')},90)}
+  pad.addEventListener('pointerdown',tap);
+  function key(e){if((e.code==='Space'||e.key===' ')&&running){tap(e)}}
+  document.addEventListener('keydown',key);
+  var prevClean=cleanup;cleanup=function(){cancelAnimationFrame(raf);document.removeEventListener('keydown',key);if(prevClean)prevClean()};
+  $('#rh-go').onclick=function(){run(false)};$('#rh-listen').onclick=function(){run(true)};
+  /* test hooks: perfect taps simulated against the real judge */
+  Test.rhythm={start:function(){run(false)},get startT(){return startT},beat:beat,meterN:meterN,onsets:onsets.map(function(o){return o.beat})};
+  Test.solve=function(){startT=clock();var fake=onsets.map(function(o){return startT+(meterN+o.beat)*beat+0.05});var r=judge(fake);if(!r.pass)throw new Error('judge failed');attempts=0;
+    res=r;cnt.textContent='';$('#rh-go').hidden=true;$('#rh-listen').hidden=true;api.correct('Every note right on the beat!')};var res;
+}
+
+/* ---- scale builder ---- */
+function wireScale(it,api){var notes=RR.majorScale(RR.KEYS[it.key].tonic),step=1,missesHere=0,anyMiss=false;var sub=$('#sc-sub'),stf=$('#sc-staff'),kb=$('#sc-keys'),op=$('#sc-opts');
+  var lowOct=RR.parse(notes[0]).oct;
+  function draw(){var shown=notes.slice(0,step).map(function(n,i){return {n:n,cls:i===step-1?'hl':''}});
+    for(var i=step;i<8;i++)shown.push({});
+    stf.innerHTML=staffSVG({notes:shown,gap:30,aria:'scale so far'});
+    kb.innerHTML=keysSVG(lowOct,notes.slice(0,step).map(RR.midi));
+    if(step>=8){sub.innerHTML='Done! Listen to your scale.';op.innerHTML='';return}
+    var pat=RR.STEPS.map(function(s,i){return '<span style="'+(i===step-1?'color:var(--maple);font-size:22px;font-weight:900':'opacity:.55')+'">'+(s===2?'W':'H')+'</span>'}).join(' ');
+    sub.innerHTML='Step '+step+' of 7: '+(RR.STEPS[step-1]===2?'a <b>whole step</b> up':'a <b>half step</b> up')+' from '+RR.pretty(notes[step-1])+'. &nbsp; '+pat;
+    var target=notes[step],L=RR.letter(target),o=RR.parse(target).oct,cands=[L+o,L+'#'+o];if(RR.parse(target).acc==='b')cands=[L+'b'+o,L+o];
+    cands=shuffle(cands);op.innerHTML=cands.map(function(c){return '<button class="opt" data-n="'+c+'">'+RR.pretty(c)+'</button>'}).join('');
+    $$('.opt',op).forEach(function(b){b.onclick=function(){var n=b.dataset.n;Snd.note(n,0.6);if(n===target){step++;missesHere=0;draw();if(step>=8)finish()}else{b.classList.add('no');anyMiss=true;missesHere++;
+      var fb=$('#fb');fb.hidden=false;fb.className='feedback oops';fb.innerHTML=rosie('think')+'<div class="msg"><b>Listen to the step.</b>'+(RR.STEPS[step-1]===2?'A whole step skips over one key. Look at the keyboard.':'A half step goes to the very next key, black or white.')+'</div>'}}})}
+  function finish(){var c=Snd.ensure(),t=c?c.currentTime+0.2:0;notes.forEach(function(n,i){Snd.note(n,i===7?1.0:0.36,t+i*0.42)});var fb=$('#fb');fb.hidden=true;
+    if(anyMiss)api.markMiss();
+    api.correct('You built '+RR.KEYS[it.key].name+': '+notes.map(RR.pretty).join(' ')+'.')}
+  draw();
+  Test.solve=function(){while(step<8){var b=$$('.opt',op).filter(function(x){return x.dataset.n===notes[step]})[0];b.click()}};
+}
+/* ================= Level start + results ================= */
+function startLevel(i){i=+i||0;if(!unlocked(i)){go('map');return}var l=LEVELS[i];
+  runItems({title:(i+1)+'. '+l.title,items:l.items(),onDone:function(r){finishLevel(i,r)}})}
+function starsFor(r){if(!r.total)return 3;var p=r.first/r.total;return p>=0.9?3:p>=0.65?2:1}
+function finishLevel(i,r){var l=LEVELS[i],stars=starsFor(r),rec=S.levels[l.id]||{stars:0,plays:0},before=rec.stars;
+  rec.stars=Math.max(rec.stars||0,stars);rec.plays=(rec.plays||0)+1;rec.last=today();rec.best=Math.max(rec.best||0,Math.round(100*r.first/Math.max(1,r.total)));S.levels[l.id]=rec;
+  markPlayed();var got=[],s=award(l.id);if(s)got.push(s);got=got.concat(checkExtras());save();refreshChips();
+  var msg=stars===3?'Three stars! You really know this one.':stars===2?'Two stars! A little more practice and the third star is yours.':'You finished! Every musician starts right here. Play again any time to grow more stars.';
+  if(before&&stars>before)msg='New record! '+msg;
+  showResult({title:l.title,stars:stars,r:r,got:got,msg:msg,buttons:(i+1<LEVELS.length?'<button class="btn go" data-go="level" data-arg="'+(i+1)+'">Next stop →</button>':'')+'<button class="btn" data-go="level" data-arg="'+i+'">Play again</button><button class="btn ghost" data-go="map">Map</button>'})}
+function showResult(o){Snd.fanfare();
+  var h='<div class="stage result fadein"><div class="guide">'+rosie('cheer')+'<div class="bubble"><h2 style="font-size:26px">'+esc(o.title)+'</h2><p>'+o.msg+'</p></div></div>';
+  if(o.stars!=null){h+='<div class="bigstars" aria-label="'+o.stars+' stars">';for(var k=0;k<3;k++)h+='<svg viewBox="0 0 24 24" class="'+(k<o.stars?'pop':'off')+'" style="animation-delay:'+(0.25+k*0.28)+'s" aria-hidden="true"><use href="#'+(k<o.stars?'ico-star':'ico-star-off')+'"/></svg>';h+='</div>'}
+  h+='<p class="sub" style="text-align:center">'+o.r.first+' of '+o.r.total+' right on the first try</p>';
+  (o.got||[]).forEach(function(st){h+='<div class="newsticker">'+stickerSVG(st)+'<div><b class="disp" style="font-size:20px">New sticker: '+esc(st.name)+'</b><p class="sub">It’s in your sticker book.</p></div></div>'});
+  h+='<div class="row">'+o.buttons+'</div></div>';screen.innerHTML=h;confetti(o.stars||2);
+  var b=screen.querySelector('.btn');if(b)try{b.focus({preventScroll:true})}catch(e){}}
+function confetti(n){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.createElement('div');c.className='confetti';c.setAttribute('aria-hidden','true');
+  var g=['♩','♪','♫','♬','★'],cols=['var(--tape-1)','var(--tape-2)','var(--tape-3)','var(--rosin)','var(--maple)'];
+  for(var i=0;i<10+n*8;i++){var s=document.createElement('span');s.textContent=pick(g);s.style.left=(rnd()*100)+'%';s.style.color=pick(cols);s.style.animationDelay=(rnd()*0.6)+'s';s.style.fontSize=(18+rnd()*18)+'px';c.appendChild(s)}
+  document.body.appendChild(c);setTimeout(function(){c.remove()},2800)}
+
+/* ================= Stickers ================= */
+function showStickers(){var all=allStickers(),n=all.filter(function(s){return S.stickers[s.id]}).length;
+  var h='<div class="guide">'+rosie('happy')+'<div class="bubble"><h1 style="font-size:28px">Sticker book</h1><p>'+n+' of '+all.length+' collected. '+(n<all.length?'Every stop on the road has one, plus a few surprises.':'You found them all!')+'</p></div></div><div class="book">';
+  all.forEach(function(s){var g=!!S.stickers[s.id];h+='<div class="stk-slot'+(g?' got':'')+'">'+stickerSVG(s)+'<b>'+(g?esc(s.name):'???')+'</b><span>'+esc(s.how)+'</span></div>'});
+  screen.innerHTML=h+'</div><div class="row" style="margin-top:20px"><button class="btn" data-go="map">Back to the road</button></div>'}
+
+/* ================= Practice ================= */
+function showPractice(){var h='<div class="guide">'+rosie('happy')+'<div class="bubble"><h1 style="font-size:28px">Practice anything</h1><p>Pick a skill and play a quick round. No stars to lose, just practice.</p></div></div>';
+  if(Mic.available)h+='<div class="skills"><button class="skill mic" data-go="mic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--white)"/><circle cx="50" cy="50" r="40" fill="var(--pernambuco)"/>'+icon('mic')+'</svg><div><b>Play it on your viola!</b><span>Tuner and note hunt with the microphone</span></div></button></div>';
+  var grp=null;SKILLS.forEach(function(s){if(s.grp!==grp){if(grp)h+='</div>';grp=s.grp;h+='<h2 class="grp">'+s.grp+'</h2><div class="skills">'}
+    var st=S.stats[s.id];h+='<button class="skill" data-go="skill" data-arg="'+s.id+'"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--white)"/><circle cx="50" cy="50" r="40" fill="'+s.c+'"/>'+icon(s.icon)+'</svg><div><b>'+s.name+'</b><span>'+s.d+(st&&st.t?' · '+Math.round(100*st.r/st.t)+'% first try':'')+'</span></div></button>'});
+  screen.innerHTML=h+'</div>'}
+function startSkill(id){var s=SKILL_BY[id];if(!s){go('practice');return}var n=s.n||8,items=[];for(var i=0;i<n;i++)items.push(s.gen());
+  runItems({title:s.name,items:items,back:'practice',onDone:function(r){S.practiceRounds=(S.practiceRounds||0)+1;markPlayed();var got=checkExtras();save();refreshChips();
+    showResult({title:s.name,stars:null,r:r,got:got,msg:r.first===r.total?'Perfect round! Your teacher would be proud.':r.first>=r.total*0.6?'Nice practising! Each round makes it easier.':'Good work sticking with it. Practising the tricky stuff is how you get better.',
+      buttons:'<button class="btn go" data-go="skill" data-arg="'+id+'">Another round</button><button class="btn" data-go="practice">Pick another skill</button><button class="btn ghost" data-go="map">Map</button>'})}})}
+
+/* ================= Daily ================= */
+function startDaily(){var t=today(),saved=rnd;rnd=seeded(hash('rosin'+t));
+  var pool=['parts','strings','bowing'];LEVELS.forEach(function(l){if(S.levels[l.id]&&S.levels[l.id].stars)(LEVEL_SKILLS[l.id]||[]).forEach(function(k){if(pool.indexOf(k)<0&&k!=='tap'&&k!=='scale')pool.push(k)})});
+  var items=[];var order=shuffle(pool);for(var i=0;i<5;i++)items.push(SKILL_BY[order[i%order.length]].gen());rnd=saved;
+  runItems({title:'Daily Tune-Up',items:[learn('Daily Tune-Up','<p>Five questions picked just for today. Ready?</p>')].concat(items),onDone:function(r){var first=S.daily.date!==t;S.daily.date=t;if(first)S.daily.count=(S.daily.count||0)+1;markPlayed();var got=checkExtras();save();refreshChips();
+    showResult({title:'Daily Tune-Up done!',stars:null,r:r,got:got,msg:'That’s '+streakNow()+' '+(streakNow()===1?'day':'days')+' in a row. See you tomorrow for a new one!',buttons:'<button class="btn go" data-go="map">Back to the road</button><button class="btn" data-go="practice">Practice more</button>'})}})}
+
+/* ================= Parent corner ================= */
+function showParent(){var done=LEVELS.filter(function(l){return S.levels[l.id]&&S.levels[l.id].stars}).length;
+  var h='<div class="playtop"><button class="back" data-go="map" aria-label="Back to map"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 style="font-size:28px">Parent corner</h1></div>';
+  h+='<div class="pgrid"><section class="panel"><h2 style="font-size:20px">Progress</h2><p>'+(S.name?esc(S.name)+' has':'Your violist has')+' finished <b>'+done+' of '+LEVELS.length+'</b> stops, with <b>'+totalStars()+' of '+LEVELS.length*3+'</b> stars and <b>'+Object.keys(S.stickers).length+'</b> stickers. Day streak: <b>'+streakNow()+'</b> (best '+(S.streak.best||0)+'). Daily challenges: '+(S.daily.count||0)+'. Practice rounds: '+(S.practiceRounds||0)+'.</p>';
+  h+='<div class="tw"><table class="ptable"><thead><tr><th>Stop</th><th>Stars</th><th>Best</th><th>Plays</th></tr></thead><tbody>'+LEVELS.map(function(l,i){var r=S.levels[l.id];return '<tr><td>'+(i+1)+'. '+esc(l.title)+'</td><td>'+(r?r.stars:'–')+'</td><td>'+(r?r.best+'%':'–')+'</td><td>'+(r?r.plays:0)+'</td></tr>'}).join('')+'</tbody></table></div></section>';
+  h+='<section class="panel"><h2 style="font-size:20px">Skills (first-try accuracy)</h2><div class="tw"><table class="ptable"><tbody>'+SKILLS.map(function(s){var st=S.stats[s.id];var p=st&&st.t?Math.round(100*st.r/st.t):null;return '<tr><td>'+s.name+'</td><td style="width:40%"><div class="bar"><i style="width:'+(p||0)+'%"></i></div></td><td>'+(p==null?'–':p+'% <small>('+st.r+'/'+st.t+')</small>')+'</td></tr>'}).join('')+'</tbody></table></div></section>';
+  h+='<section class="panel"><h2 style="font-size:20px">Settings</h2><label class="switch" for="set-sound"><input type="checkbox" id="set-sound"'+(S.sound?' checked':'')+'> Sound on</label>'+
+    '<label for="set-name" style="font-weight:700">Player name</label><div class="row"><input type="text" id="set-name" maxlength="20" value="'+esc(S.name||'')+'"><button class="btn small" id="save-name">Save name</button></div>'+
+    '<div id="reset-zone"><button class="btn small ghost" id="reset-1">Reset all progress…</button></div><p class="sub" id="set-msg" aria-live="polite"></p></section>';
+  h+='<section class="panel"><h2 style="font-size:20px">About Rosin Road</h2><p>Short game levels for a beginning violist: parts of the viola and bow, bowing signs, open strings C G D A, the alto clef (middle line = middle C) from C3 to B4, note and rest values, 2/4 3/4 4/4, tap-along rhythm, first-position fingers with high 2 and low 2 on every string, sharps, flats and naturals, key signatures of C, G and D major, a scale builder, and ear training. Notes play at real pitch (A = 440).</p>'+
+    '<p class="sub">'+(store?'Progress is saved in this browser only.':'This browser is not letting the game save, so progress lasts until the page is closed.')+' '+(Mic.available?'The microphone mode (Practice → Play it on your viola) listens only while that screen is open and keeps nothing.':'Microphone mode appears in the offline app version, where the browser allows the microphone.')+'</p></section></div>';
+  screen.innerHTML=h;
+  $('#set-sound').onchange=function(e){S.sound=e.target.checked;save();Snd.ensure();Snd.setOn(S.sound);$('#set-msg').textContent=S.sound?'Sound is on.':'Sound is off.'};
+  $('#save-name').onclick=function(){S.name=$('#set-name').value.trim().slice(0,20);save();$('#set-msg').textContent='Name saved.'};
+  $('#reset-1').onclick=function(){$('#reset-zone').innerHTML='<p><b>Erase all stars, stickers and streaks?</b> This can’t be undone.</p><div class="row"><button class="btn small" id="reset-yes" style="border-color:var(--oops);color:var(--oops)">Yes, erase everything</button><button class="btn small go" id="reset-no">Keep progress</button></div>';
+    $('#reset-no').onclick=showParent;$('#reset-yes').onclick=function(){var snd=S.sound;S=fresh();S.sound=snd;S.introSeen=false;save();refreshChips();showParent();$('#set-msg').textContent='Progress erased. Fresh start!'}}}
+
+/* ================= Microphone mode (local app only) ================= */
+var Mic={available:false,stream:null,src:null,an:null,buf:null,raf:0,refused:false};
+(function(){var ok=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&window.isSecureContext!==false;
+  try{var pp=document.permissionsPolicy||document.featurePolicy;if(pp&&pp.allowsFeature&&!pp.allowsFeature('microphone'))ok=false;if(window.self!==window.top&&!pp)ok=false}catch(e){ok=false}
+  Mic.available=ok;
+  if(ok&&navigator.permissions&&navigator.permissions.query){try{navigator.permissions.query({name:'microphone'}).then(function(p){if(p.state==='denied')Mic.available=false}).catch(function(){})}catch(e){}}})();
+function micStop(){cancelAnimationFrame(Mic.raf);if(Mic.stream)Mic.stream.getTracks().forEach(function(t){t.stop()});if(Mic.src)try{Mic.src.disconnect()}catch(e){}Mic.stream=Mic.src=Mic.an=null}
+var HUNT=['D4','E4','F#4','G4','A4','B4','C#5','D5','G3','A3','B3','C4','C3','D3','E3','F3'];
+function showMic(){if(!Mic.available){go('practice');return}
+  var h='<div class="playtop"><button class="back" data-go="practice" aria-label="Back to practice"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ttl">Play it on your viola!</div></div>'+
+   '<div class="stage fadein"><div class="guide">'+rosie('happy')+'<div class="bubble"><p>Get your viola and bow. I’ll listen through the microphone and tell you what note you’re playing.</p></div></div>'+
+   '<div id="mic-body"><div class="row"><button class="btn go" id="mic-on">Turn on the microphone</button></div><p class="sub">The sound stays on this device. Nothing is recorded.</p></div></div>';
+  screen.innerHTML=h;cleanup=micStop;
+  $('#mic-on').onclick=function(){var b=this;b.disabled=true;b.textContent='Asking…';
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(stream){
+      var c=Snd.ensure();if(!c)throw new Error('no audio');Mic.stream=stream;Mic.src=c.createMediaStreamSource(stream);Mic.an=c.createAnalyser();Mic.an.fftSize=2048;Mic.buf=new Float32Array(2048);Mic.src.connect(Mic.an);micUI()})
+    .catch(function(){Mic.refused=true;Mic.available=false;$('#mic-body').innerHTML='<p><b>The microphone is switched off or blocked.</b> That’s okay: everything else in Rosin Road works without it. A grown-up can allow the microphone in the browser settings and try again.</p><div class="row" style="margin-top:10px"><button class="btn" data-go="practice">Back to practice</button></div>'})}}
+function micUI(){var mode='tuner',target=null,held=0,lastT=0,found=0,hist=[];
+  var body=$('#mic-body');
+  body.innerHTML='<div class="row" role="tablist"><button class="btn small sp" id="m-tuner" role="tab" aria-selected="true">Tuner</button><button class="btn small" id="m-hunt" role="tab" aria-selected="false">Note hunt</button></div><div id="m-view" style="margin-top:14px"></div>';
+  function meter(cents,on){var a=Math.max(-50,Math.min(50,cents||0))*1.6,col=Math.abs(cents)<10?'var(--good)':'var(--maple)';
+    var ticks='';for(var i=-50;i<=50;i+=10)ticks+='<line x1="0" y1="-92" x2="0" y2="'+(i===0?-76:-84)+'" stroke="var(--ink-3)" stroke-width="'+(i===0?3:1.5)+'" transform="rotate('+(i*1.6)+')"/>';
+    return '<svg class="meter" viewBox="-110 -105 220 120" role="img" aria-label="tuning meter"><path d="M-88 -32 A94 94 0 0 1 88 -32" fill="none" stroke="var(--paper-2)" stroke-width="14" stroke-linecap="round" transform="translate(0 0)"/><path d="M-16 -93 A94 94 0 0 1 16 -93" fill="none" stroke="var(--good-bg)" stroke-width="14"/>'+ticks+
+      '<text x="-96" y="8" font-size="12" fill="var(--ink-2)" font-family="Atkinson Hyperlegible,sans-serif">low</text><text x="96" y="8" text-anchor="end" font-size="12" fill="var(--ink-2)" font-family="Atkinson Hyperlegible,sans-serif">high</text>'+
+      (on?'<line x1="0" y1="0" x2="0" y2="-88" stroke="'+col+'" stroke-width="4" stroke-linecap="round" transform="rotate('+a+')"/>':'')+'<circle r="7" fill="var(--ink)"/></svg>'}
+  function ring(p){var r=40,c=2*Math.PI*r;return '<svg class="holdring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--paper-2)" stroke-width="10"/><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--good)" stroke-width="10" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 50 50)" stroke-linecap="round"/></svg>'}
+  function newTarget(){var t;do{t=pick(HUNT)}while(t===target);target=t;held=0;var ff=RR.findFinger(t);
+    $('#m-view').innerHTML='<div class="tuner"><p class="prompt" style="text-align:center">Play this note and hold it</p><div class="visual" style="width:100%">'+staffSVG({notes:[{n:t,cls:'hl'}],gap:50})+'</div><p class="sub">Hint: '+ff.s+' string, '+RR.FNAME[ff.f]+' <button class="tag play" data-play="'+t+'">Hear it</button></p><div id="m-ring">'+ring(0)+'</div><p id="m-heard" class="sub">Listening…</p><p class="sub">Found: <b id="m-found">'+found+'</b></p><button class="btn small ghost" id="m-skip">Skip this note</button></div>';
+    $('#m-skip').onclick=newTarget}
+  function tunerView(){$('#m-view').innerHTML='<div class="tuner"><div class="note" id="m-note">–</div><div id="m-meter" style="width:100%;display:flex;justify-content:center">'+meter(0,false)+'</div><p id="m-msg" class="sub">Play an open string: C, G, D or A.</p><div class="factrow" id="m-str">'+RR.STRINGS.map(function(s){return '<span class="tag" data-s="'+s.open+'">'+s.id+' string</span>'}).join('')+'</div></div>'}
+  $('#m-tuner').onclick=function(){mode='tuner';this.classList.add('sp');this.setAttribute('aria-selected','true');$('#m-hunt').classList.remove('sp');$('#m-hunt').setAttribute('aria-selected','false');tunerView()};
+  $('#m-hunt').onclick=function(){mode='hunt';this.classList.add('sp');this.setAttribute('aria-selected','true');$('#m-tuner').classList.remove('sp');$('#m-tuner').setAttribute('aria-selected','false');newTarget()};
+  tunerView();
+  var c=Snd.ctx;
+  function loop(){if(!Mic.an)return;Mic.an.getFloatTimeDomainData(Mic.buf);var rms=0;for(var i=0;i<Mic.buf.length;i++)rms+=Mic.buf[i]*Mic.buf[i];rms=Math.sqrt(rms/Mic.buf.length);
+    var now=performance.now(),dt=Math.min(0.1,(now-(lastT||now))/1000);lastT=now;var p=rms>0.008?RR.yin(Mic.buf,c.sampleRate):null;
+    if(p&&p.conf>0.8&&p.f>110&&p.f<1100){hist.push(p.f);if(hist.length>3)hist.shift()}else hist=[];
+    var f=hist.length===3?hist.slice().sort(function(a,b){return a-b})[1]:null,n=f?RR.nearest(f):null;
+    if(mode==='tuner'){var el=$('#m-note');if(el){if(n){el.textContent=n.name.replace('#','♯');$('#m-meter').innerHTML=meter(n.cents,true);var ac=Math.abs(n.cents);
+        $('#m-msg').textContent=ac<10?'In tune! Lovely.':n.cents<0?'A little low (flat).':'A little high (sharp).';
+        $$('#m-str .tag').forEach(function(t){t.style.background=RR.midi(t.dataset.s)===n.midi?(ac<10?'var(--good-bg)':'var(--oops-bg)'):''})}}}
+    else if(target){var tm=RR.midi(target),ok=false;if(n){var cents=(69+12*Math.log(f/440)/Math.LN2-tm)*100;ok=Math.abs(cents)<40;$('#m-heard').textContent='I hear '+n.name.replace('#','♯')+(ok?' — hold it!':'')}
+      held=ok?held+dt:Math.max(0,held-dt*0.5);var r=$('#m-ring');if(r)r.innerHTML=ring(Math.min(1,held/0.8));
+      if(held>=0.8){found++;Snd.chime(true);var st=award('mic1');save();refreshChips();$('#m-heard').innerHTML='<b style="color:var(--good)">You played '+RR.pretty(target)+'!</b>'+(st?' New sticker: '+st.name+'!':'');target=null;setTimeout(function(){if(mode==='hunt'&&Mic.an)newTarget()},1300)}}
+    Mic.raf=requestAnimationFrame(loop)}
+  Mic.raf=requestAnimationFrame(loop)}
+
+/* ================= Boot ================= */
+Test.now=function(){var c=Snd.ctx;return c&&c.state==="running"?c.currentTime:performance.now()/1000};Test.go=go;Test.state=function(){return S};Test.levels=LEVELS;Test.RR=RR;Test.mic=Mic;
+function boot(){refreshChips();go('map')}
+boot();
+})();
+
+</script>
