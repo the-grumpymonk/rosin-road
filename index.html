@@ -246,6 +246,24 @@ main{flex:1;padding-block:18px 40px}
 .skill.mic span{color:var(--on-spruce);opacity:.9}
 .grp{font-family:var(--font-display);font-weight:900;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--maple);margin-top:22px}
 
+/* players */
+.chip.player .pname{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:520px){.chip.player .pname{max-width:5.5em}}
+.pcards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:16px}
+.pcard{display:grid;justify-items:center;gap:6px;padding:18px 12px;border-radius:var(--r-m);border:2.5px solid var(--card-edge);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:44px;text-align:center}
+.pcard.on{border-color:var(--spruce);box-shadow:0 0 0 3px var(--spruce) inset}
+.pcard .av{width:64px;height:64px}
+.pcard .pn{font-family:var(--font-display);font-weight:800;font-size:21px;overflow-wrap:anywhere}
+.pcard .ps{display:inline-flex;align-items:center;gap:4px;color:var(--ink-2);font-size:14px}
+.pcard .ps svg{width:16px;height:16px}
+.pcard .tag-on{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--spruce)}
+.pcard.add{border-style:dashed;background:transparent}
+.pcard.add .plus{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:800;background:var(--paper-2);color:var(--ink-2)}
+.pcard:focus-visible{outline:3px solid var(--spruce);outline-offset:3px}
+.prows{display:grid;gap:10px}
+.prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--card-edge)}
+.prow>div:first-child{min-width:0}
+.pact{align-items:center}
 /* parent */
 .holdbtn{position:relative;overflow:hidden;min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--ink-3);background:var(--paper);color:var(--ink-2);font-weight:700;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
 .holdbtn .fill{position:absolute;inset:0;background:var(--rosin-2);transform-origin:left;transform:scaleX(0);z-index:0}
@@ -288,6 +306,7 @@ input[type=text]{font:inherit;font-size:19px;min-height:48px;padding:0 12px;bord
         <b>Rosin <span>Road</span></b>
       </button>
       <div class="chips">
+        <button class="chip player" data-go="players" id="chip-player" title="Who’s playing?"></button>
         <span class="chip stat" id="chip-stars" title="Stars"></span>
         <span class="chip stat" id="chip-streak" title="Days in a row"></span>
         <button class="chip" data-go="stickers" id="chip-stickers"></button>
@@ -431,9 +450,25 @@ function say(t){var l=$('#live');if(l){l.textContent='';setTimeout(function(){l.
 var KEY='rosin-road-v1', store=null;
 try{store=window.localStorage;store.setItem('__rr','1');store.removeItem('__rr')}catch(e){store=null}
 function fresh(){return {name:'',levels:{},stickers:{},stats:{},sound:true,streak:{last:null,count:0,best:0},daily:{date:null,count:0},practiceRounds:0,bestCombo:0,introSeen:false}}
-function load(){var s=fresh();try{if(store){var raw=store.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o)s[k]=o[k]}}}catch(e){}return s}
-var S=load();
-function save(){try{if(store)store.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* Players: an index {active, list:[{id}]} plus one progress record per player. The first player inherits any v1 progress. */
+var PKEY='rosin-road-players';
+function rd(k){try{if(store){var r=store.getItem(k);if(r)return JSON.parse(r)}}catch(e){}return null}
+function wr(k,v){try{if(store)store.setItem(k,JSON.stringify(v))}catch(e){}}
+function pkey(id){return 'rosin-road-p-'+id}
+var P=rd(PKEY);
+if(!P||!P.list||!P.list.length){P={active:'p1',list:[{id:'p1'}]};var old=rd(KEY);if(old)wr(pkey('p1'),old);wr(PKEY,P)}
+if(!P.list.some(function(x){return x.id===P.active}))P.active=P.list[0].id;
+function loadP(id){var s=fresh(),o=rd(pkey(id));if(o)for(var k in o)s[k]=o[k];return s}
+var S=loadP(P.active);
+function save(){wr(pkey(P.active),S)}
+function stateOf(id){return id===P.active?S:loadP(id)}
+function starsOf(st){var t=0;for(var k in st.levels)t+=st.levels[k].stars||0;return t}
+function nameOf(id){var st=stateOf(id),i=P.list.findIndex(function(x){return x.id===id});return st.name||('Player '+(i+1))}
+function switchPlayer(id){if(id===P.active)return;save();P.active=id;wr(PKEY,P);S=loadP(id);try{Snd.setOn(S.sound)}catch(e){}}
+function addPlayer(){save();var snd=S.sound,id='p'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);P.list.push({id:id});P.active=id;wr(PKEY,P);S=fresh();S.sound=snd;save()}
+function resetPlayer(id){var st=stateOf(id),f=fresh();f.sound=st.sound;f.name=st.name;if(id===P.active)S=f;wr(pkey(id),f)}
+function removePlayer(id){if(P.list.length<2)return;P.list=P.list.filter(function(x){return x.id!==id});try{if(store)store.removeItem(pkey(id))}catch(e){}
+  if(P.active===id){P.active=P.list[0].id;S=loadP(P.active);try{Snd.setOn(S.sound)}catch(e){}}wr(PKEY,P)}
 
 /* ================= Sound ================= */
 var Snd=(function(){
@@ -919,7 +954,8 @@ function checkExtras(){var got=[],threes=0;for(var k in S.levels)if(S.levels[k].
   if(S.streak.count>=3)got.push(award('streak3'));if(S.streak.count>=7)got.push(award('streak7'));if((S.bestCombo||0)>=10)got.push(award('combo10'));if((S.practiceRounds||0)>=5)got.push(award('practice5'));
   return got.filter(Boolean)}
 function stat(skill,ok){if(!skill)return;var s=S.stats[skill]||(S.stats[skill]={r:0,t:0});s.t++;if(ok)s.r++}
-function refreshChips(){$('#chip-stars').innerHTML='<svg viewBox="0 0 24 24"><use href="#ico-star"/></svg>'+totalStars()+'<span class="lbl">stars</span>';
+function refreshChips(){$('#chip-player').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="var(--rosin)"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="var(--rosin)"/></svg><span class="pname">'+esc(nameOf(P.active))+'</span>';
+  $('#chip-stars').innerHTML='<svg viewBox="0 0 24 24"><use href="#ico-star"/></svg>'+totalStars()+'<span class="lbl">stars</span>';
   $('#chip-streak').innerHTML='<svg viewBox="0 0 24 24"><use href="#ico-sprout"/></svg>'+streakNow()+'<span class="lbl">'+(streakNow()===1?'day':'days')+'</span>';
   $('#chip-stickers').innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="var(--white)"/><circle cx="50" cy="50" r="36" fill="var(--tape-1)"/>'+icon('star')+'</svg>'+Object.keys(S.stickers).length+'<span class="lbl">stickers</span>';
   $('#chip-practice').innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="var(--tape-3)"/>'+icon('metronome')+'</svg><span class="lbl">Practice</span>'}
@@ -928,7 +964,7 @@ function refreshChips(){$('#chip-stars').innerHTML='<svg viewBox="0 0 24 24"><us
 var cleanup=null;
 function go(name,arg){if(cleanup){try{cleanup()}catch(e){}cleanup=null}
   window.scrollTo(0,0);refreshChips();
-  ({map:showMap,level:startLevel,stickers:showStickers,practice:showPractice,parent:showParent,daily:startDaily,skill:startSkill,mic:showMic})[name](arg);
+  ({map:showMap,level:startLevel,stickers:showStickers,practice:showPractice,parent:showParent,players:showPlayers,daily:startDaily,skill:startSkill,mic:showMic})[name](arg);
   var h=screen.querySelector('h1,h2,.prompt');if(h&&name!=='map'){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.getAttribute('data-go'),t.getAttribute('data-arg'))}
   var p=e.target.closest('[data-play]');if(p){Snd.note(p.getAttribute('data-play'),1.0)}
@@ -1136,6 +1172,35 @@ function startDaily(){var t=today(),saved=rnd;rnd=seeded(hash('rosin'+t));
   runItems({title:'Daily Tune-Up',items:[learn('Daily Tune-Up','<p>Five questions picked just for today. Ready?</p>')].concat(items),onDone:function(r){var first=S.daily.date!==t;S.daily.date=t;if(first)S.daily.count=(S.daily.count||0)+1;markPlayed();var got=checkExtras();save();refreshChips();
     showResult({title:'Daily Tune-Up done!',stars:null,r:r,got:got,msg:'That’s '+streakNow()+' '+(streakNow()===1?'day':'days')+' in a row. See you tomorrow for a new one!',buttons:'<button class="btn go" data-go="map">Back to the road</button><button class="btn" data-go="practice">Practice more</button>'})}})}
 
+/* ================= Players ================= */
+function playerCard(x){var st=stateOf(x.id),on=x.id===P.active;
+  return '<button class="pcard'+(on?' on':'')+'" data-player="'+x.id+'" aria-pressed="'+on+'"><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><use href="#ico-rosie"/></svg>'+
+    '<span class="pn">'+esc(nameOf(x.id))+'</span><span class="ps"><svg viewBox="0 0 24 24"><use href="#ico-star"/></svg>'+starsOf(st)+' · '+Object.keys(st.stickers).length+' stickers</span>'+(on?'<span class="tag-on">Playing now</span>':'')+'</button>'}
+function showPlayers(){
+  var h='<div class="playtop"><button class="back" data-go="map" aria-label="Back to map"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 style="font-size:28px">Who’s playing?</h1></div>'+
+    '<div class="hello fadein"><div class="guide">'+rosie('happy')+'<div class="bubble"><p>Tap your name to play. Everyone gets their own stars, stickers and streak.</p></div></div></div>'+
+    '<div class="pcards">'+P.list.map(playerCard).join('')+
+    '<button class="pcard add" id="add-player"><span class="plus" aria-hidden="true">+</span><span class="pn">Add a player</span><span class="ps">Starts at the first stop</span></button></div>'+
+    (store?'':'<p class="sub">This browser isn’t letting the game save, so players last until the page is closed.</p>');
+  screen.innerHTML=h;
+  screen.querySelectorAll('[data-player]').forEach(function(b){b.onclick=function(){switchPlayer(b.getAttribute('data-player'));go('map')}});
+  $('#add-player').onclick=function(){addPlayer();go('map')}}
+function playersPanel(){
+  return '<section class="panel" id="players-panel"><h2 style="font-size:20px">Players</h2><p class="sub">Each player has their own progress. Reset clears one player’s stars, stickers and streaks but keeps the name.</p>'+
+    '<div class="prows">'+P.list.map(function(x){var st=stateOf(x.id);
+      return '<div class="prow" data-row="'+x.id+'"><div><b>'+esc(nameOf(x.id))+'</b>'+(x.id===P.active?' <small>(playing now)</small>':'')+'<br><small>'+starsOf(st)+' stars · '+Object.keys(st.stickers).length+' stickers</small></div>'+
+        '<div class="row pact"><button class="btn small ghost" data-act="reset" data-id="'+x.id+'">Reset…</button>'+(P.list.length>1?'<button class="btn small ghost" data-act="remove" data-id="'+x.id+'">Remove…</button>':'')+'</div></div>'}).join('')+'</div>'+
+    '<button class="btn small" id="pp-add">Add a player</button></section>'}
+function wirePlayersPanel(){
+  $('#pp-add').onclick=function(){addPlayer();refreshChips();go('map')};
+  screen.querySelectorAll('#players-panel [data-act]').forEach(function(b){b.onclick=function(){
+    var id=b.getAttribute('data-id'),act=b.getAttribute('data-act'),row=b.closest('.pact'),nm=esc(nameOf(id));
+    row.innerHTML='<span><b>'+(act==='reset'?'Erase '+nm+'’s stars, stickers and streaks?':'Remove '+nm+' and all their progress?')+'</b> This can’t be undone.</span>'+
+      '<button class="btn small" data-yes style="border-color:var(--oops);color:var(--oops)">'+(act==='reset'?'Yes, reset':'Yes, remove')+'</button><button class="btn small go" data-no>Cancel</button>';
+    row.querySelector('[data-no]').onclick=showParent;
+    row.querySelector('[data-yes]').onclick=function(){if(act==='reset')resetPlayer(id);else removePlayer(id);refreshChips();showParent();
+      $('#set-msg').textContent=act==='reset'?'Progress reset. Fresh start!':'Player removed.'}}})}
+
 /* ================= Parent corner ================= */
 function showParent(){var done=LEVELS.filter(function(l){return S.levels[l.id]&&S.levels[l.id].stars}).length;
   var h='<div class="playtop"><button class="back" data-go="map" aria-label="Back to map"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 style="font-size:28px">Parent corner</h1></div>';
@@ -1143,15 +1208,14 @@ function showParent(){var done=LEVELS.filter(function(l){return S.levels[l.id]&&
   h+='<div class="tw"><table class="ptable"><thead><tr><th>Stop</th><th>Stars</th><th>Best</th><th>Plays</th></tr></thead><tbody>'+LEVELS.map(function(l,i){var r=S.levels[l.id];return '<tr><td>'+(i+1)+'. '+esc(l.title)+'</td><td>'+(r?r.stars:'–')+'</td><td>'+(r?r.best+'%':'–')+'</td><td>'+(r?r.plays:0)+'</td></tr>'}).join('')+'</tbody></table></div></section>';
   h+='<section class="panel"><h2 style="font-size:20px">Skills (first-try accuracy)</h2><div class="tw"><table class="ptable"><tbody>'+SKILLS.map(function(s){var st=S.stats[s.id];var p=st&&st.t?Math.round(100*st.r/st.t):null;return '<tr><td>'+s.name+'</td><td style="width:40%"><div class="bar"><i style="width:'+(p||0)+'%"></i></div></td><td>'+(p==null?'–':p+'% <small>('+st.r+'/'+st.t+')</small>')+'</td></tr>'}).join('')+'</tbody></table></div></section>';
   h+='<section class="panel"><h2 style="font-size:20px">Settings</h2><label class="switch" for="set-sound"><input type="checkbox" id="set-sound"'+(S.sound?' checked':'')+'> Sound on</label>'+
-    '<label for="set-name" style="font-weight:700">Player name</label><div class="row"><input type="text" id="set-name" maxlength="20" value="'+esc(S.name||'')+'"><button class="btn small" id="save-name">Save name</button></div>'+
-    '<div id="reset-zone"><button class="btn small ghost" id="reset-1">Reset all progress…</button></div><p class="sub" id="set-msg" aria-live="polite"></p></section>';
+    '<label for="set-name" style="font-weight:700">Name for the player playing now</label><div class="row"><input type="text" id="set-name" maxlength="20" value="'+esc(S.name||'')+'"><button class="btn small" id="save-name">Save name</button></div>'+
+    '<p class="sub" id="set-msg" aria-live="polite"></p></section>'+playersPanel();
   h+='<section class="panel"><h2 style="font-size:20px">About Rosin Road</h2><p>Short game levels for a beginning violist: parts of the viola and bow, bowing signs, open strings C G D A, the alto clef (middle line = middle C) from C3 to B4, note and rest values, 2/4 3/4 4/4, tap-along rhythm, first-position fingers with high 2 and low 2 on every string, sharps, flats and naturals, key signatures of C, G and D major, a scale builder, and ear training. Notes play at real pitch (A = 440).</p>'+
     '<p class="sub">'+(store?'Progress is saved in this browser only.':'This browser is not letting the game save, so progress lasts until the page is closed.')+' '+(Mic.available?'The microphone mode (Practice → Play it on your viola) listens only while that screen is open and keeps nothing.':'Microphone mode appears in the offline app version, where the browser allows the microphone.')+'</p></section></div>';
   screen.innerHTML=h;
   $('#set-sound').onchange=function(e){S.sound=e.target.checked;save();Snd.ensure();Snd.setOn(S.sound);$('#set-msg').textContent=S.sound?'Sound is on.':'Sound is off.'};
-  $('#save-name').onclick=function(){S.name=$('#set-name').value.trim().slice(0,20);save();$('#set-msg').textContent='Name saved.'};
-  $('#reset-1').onclick=function(){$('#reset-zone').innerHTML='<p><b>Erase all stars, stickers and streaks?</b> This can’t be undone.</p><div class="row"><button class="btn small" id="reset-yes" style="border-color:var(--oops);color:var(--oops)">Yes, erase everything</button><button class="btn small go" id="reset-no">Keep progress</button></div>';
-    $('#reset-no').onclick=showParent;$('#reset-yes').onclick=function(){var snd=S.sound;S=fresh();S.sound=snd;S.introSeen=false;save();refreshChips();showParent();$('#set-msg').textContent='Progress erased. Fresh start!'}}}
+  $('#save-name').onclick=function(){S.name=$('#set-name').value.trim().slice(0,20);save();refreshChips();showParent();$('#set-msg').textContent='Name saved.'};
+  wirePlayersPanel()}
 
 /* ================= Microphone mode (local app only) ================= */
 var Mic={available:false,stream:null,src:null,an:null,buf:null,raf:0,refused:false};
