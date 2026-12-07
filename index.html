@@ -998,9 +998,9 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-go]'
   var p=e.target.closest('[data-play]');if(p){Snd.note(p.getAttribute('data-play'),1.0)}
   var q=e.target.closest('[data-pluck]');if(q){Snd.pluck(RR.freq(q.getAttribute('data-pluck')))}});
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-/* Fit: every screen but the map shrinks (never grows) so it fits the window without scrolling. Re-runs when the screen changes or the window resizes. */
+/* Fit: every screen but the map and parent corner shrinks (never grows) so it fits the window without scrolling. Re-runs when the screen changes or the window resizes. */
 var fitRaf=0;function fitSoon(){if(!fitRaf)fitRaf=requestAnimationFrame(fit)}
-function fit(){fitRaf=0;screen.style.zoom='';screen.style.maxWidth='';if(screen.querySelector('.road'))return;
+function fit(){fitRaf=0;screen.style.zoom='';screen.style.maxWidth='';if(screen.querySelector('.road,.pgrid'))return;
   var main=screen.parentNode,cs=getComputedStyle(main),band=document.querySelector('.band');
   var avail=innerHeight-(band?band.offsetHeight:0)-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),availW=main.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
   function z(){var need=screen.scrollHeight;return need>avail+1?Math.max(0.55,Math.floor(avail/need*100)/100):1}
