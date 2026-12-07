@@ -1,0 +1,25 @@
+# Rosin Road icon set. Run: ~/apps/agent-inbox/ask-art --out ~/apps/rosin-road/art/icons --batch ~/apps/rosin-road/art/icons.txt --transparent --style "<see README>"
+rosie.png | A round cake of violin rosin seen from slightly above: amber center, maple-brown wood ring, one faint straight bow groove across the amber
+viola.png | A viola, angled diagonally
+bow.png | A viola bow, diagonal, with its frog and tip
+strings.png | Four thin parallel strings running straight up and down over a plain arched wooden violin bridge with two simple feet, front view, no cutout shapes, no hearts
+staff.png | Exactly five evenly spaced horizontal lines (count them: five, not six or seven), like an empty music staff. Lines only
+alto.png | The alto clef music symbol: two thick vertical bars on the left and two mirrored curved C-shaped hooks on the right meeting at the middle, like a bold letter B made of two backwards Cs. Symbol only, nothing else
+note.png | A single quarter note
+meter.png | Only the numerals 3 above 4, stacked, bold, like a music time signature. Numbers only, nothing else
+metronome.png | A pyramid metronome with its pendulum tilted
+tapes.png | A short section of a fingerboard with three thin finger-position tapes across it
+fhole.png | A single violin-family f-hole shape
+sharp.png | A musical sharp sign
+scroll.png | The curled scroll head of a viola, side view
+notes.png | Two beamed eighth notes
+key.png | Two musical sharp signs side by side on five horizontal staff lines. No clef, nothing else
+stairs.png | Four notes rising like steps on a staircase
+ear.png | A simple abstract ear with two sound-wave arcs
+trophy.png | A simple trophy cup
+sun.png | A simple sun: a filled circle with eight short straight rays. Nothing inside the circle
+sprout.png | A small two-leaf sprout
+spruce.png | A spruce tree
+star.png | A five-point star
+eighths.png | A quick run of four beamed sixteenth notes
+mic.png | A microphone on a short stand
