@@ -299,6 +299,10 @@ input[type=text]{font:inherit;font-size:19px;min-height:48px;padding:0 12px;bord
 @keyframes wob{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
+.stop.check .stone{border-radius:22px;background:radial-gradient(circle at 35% 30%,var(--tape-2),var(--spruce) 70%)}
+.stop.check.song .stone{background:radial-gradient(circle at 35% 30%,var(--rosin-2),var(--maple) 70%)}
+.stop.check.locked .stone{background:var(--stone)}.stop.check.locked .stone svg{opacity:.45;filter:grayscale(1)}
+.stop.check .nm{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Short windows (a laptop screen): tighter lists so Practice and the sticker book fit without tiny text. */
 @media (max-height:820px){
   .guide .rosie{width:64px;height:64px}
@@ -462,7 +466,7 @@ function say(t){var l=$('#live');if(l){l.textContent='';setTimeout(function(){l.
 /* ================= Storage (safe) ================= */
 var KEY='rosin-road-v1', store=null;
 try{store=window.localStorage;store.setItem('__rr','1');store.removeItem('__rr')}catch(e){store=null}
-function fresh(){return {name:'',levels:{},stickers:{},stats:{},sound:true,streak:{last:null,count:0,best:0},daily:{date:null,count:0},practiceRounds:0,bestCombo:0,introSeen:false}}
+function fresh(){return {name:'',levels:{},stickers:{},stats:{},sound:true,streak:{last:null,count:0,best:0},daily:{date:null,count:0},practiceRounds:0,bestCombo:0,introSeen:false,mastery:{},songs:[]}}
 /* Players: an index {active, list:[{id}]} plus one progress record per player. The first player inherits any v1 progress. */
 var PKEY='rosin-road-players';
 function rd(k){try{if(store){var r=store.getItem(k);if(r)return JSON.parse(r)}}catch(e){}return null}
@@ -941,6 +945,14 @@ var SKILLS=[
  {grp:'Ears',id:'earSame',name:'Same or different?',d:'Two notes',icon:'ear',c:'var(--spruce)',gen:G.earSame}
 ];
 var SKILL_BY={};SKILLS.forEach(function(s){SKILL_BY[s.id]=s});
+/* Mastery: every 5 stops end in a Mastery Check (unlocks at 3 stars on all 5; pass = 9 of 10 right on the first try).
+   Passing lets the player request a song. Requests wait in S.songs until a grown-up asks Claude to build them into SONGS. */
+var BLOCKS=[0,5,10].map(function(f,k){return {id:'B'+(k+1),n:k+1,from:f,to:f+4}});
+var SONGS=[]; /* built song lessons: {for:'<player id>:<block id>', title, ...} */
+function blockLevels(b){return LEVELS.slice(b.from,b.to+1)}
+function blockReady(b){return blockLevels(b).every(function(l){return S.levels[l.id]&&S.levels[l.id].stars===3})}
+function blockPassed(b){return !!(S.mastery&&S.mastery[b.id]&&S.mastery[b.id].passed)}
+function songReq(b,st){return ((st||S).songs||[]).filter(function(x){return x.b===b.id})[0]||null}
 var LEVEL_SKILLS={L1:['parts'],L2:['parts','bowing'],L3:['strings','earString'],L4:['staff'],L5:['altoRead'],L6:['values'],L7:['meter'],L8:['tap'],L9:['fingers'],L10:['fingers'],L11:['accidentals'],L12:['fingers'],L13:['altoRead'],L14:['keysig'],L15:['scale'],L16:['earHL','earSame'],L17:[]};
 
 var EXTRA_STICKERS=[
@@ -951,6 +963,9 @@ var EXTRA_STICKERS=[
  {id:'streak7',name:'Spruce Tree',icon:'spruce',c:'var(--spruce)',how:'Play 7 days in a row'},
  {id:'combo10',name:'Ten in a Row',icon:'star',c:'var(--tape-1)',how:'Get 10 right in a row'},
  {id:'practice5',name:'Practice Pal',icon:'eighths',c:'var(--tape-2)',how:'Finish 5 practice rounds'},
+ {id:'mB1',name:'Master of Stops 1–5',icon:'trophy',c:'var(--tape-2)',how:'Pass Mastery Check 1'},
+ {id:'mB2',name:'Master of Stops 6–10',icon:'trophy',c:'var(--tape-3)',how:'Pass Mastery Check 2'},
+ {id:'mB3',name:'Master of Stops 11–15',icon:'trophy',c:'var(--tape-1)',how:'Pass Mastery Check 3'},
  {id:'mic1',name:'Real Viola!',icon:'mic',c:'var(--pernambuco)',how:'Play a note on your viola',micOnly:true}
 ];
 function allStickers(){return LEVELS.map(function(l,i){return {id:l.id,name:l.sticker.name,icon:l.icon,c:l.c,how:'Finish “'+l.title+'”'}}).concat(EXTRA_STICKERS.filter(function(s){return !s.micOnly||Mic.available}))}
@@ -977,7 +992,7 @@ function refreshChips(){$('#chip-player').innerHTML='<svg viewBox="0 0 24 24" ar
 var cleanup=null;
 function go(name,arg){if(cleanup){try{cleanup()}catch(e){}cleanup=null}
   window.scrollTo(0,0);refreshChips();
-  ({map:showMap,level:startLevel,stickers:showStickers,practice:showPractice,parent:showParent,players:showPlayers,daily:startDaily,skill:startSkill,mic:showMic})[name](arg);
+  ({map:showMap,level:startLevel,stickers:showStickers,practice:showPractice,parent:showParent,players:showPlayers,daily:startDaily,skill:startSkill,mic:showMic,check:startCheck,song:showSong})[name](arg);
   var h=screen.querySelector('h1,h2,.prompt');if(h&&name!=='map'){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(e){}}}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.getAttribute('data-go'),t.getAttribute('data-arg'))}
   var p=e.target.closest('[data-play]');if(p){Snd.note(p.getAttribute('data-play'),1.0)}
@@ -1010,12 +1025,13 @@ function showMap(){var ni=nextIndex(),nm=S.name?(', '+esc(S.name)):'';
     (dDone?'':'<button class="btn go" data-go="daily">Start today’s</button>')+'</div></div>';
   /* road */
   var gapY=124,top=40,xs=[24,52,78,52],pts=[],regions=[],y=top,lastR=null;
-  LEVELS.forEach(function(l,i){if(l.region!==lastR){if(i)y+=22;regions.push({name:l.region,y:y-8});y+=46;lastR=l.region}pts.push({x:xs[i%4],y:y+30});y+=gapY});
+  var seq=[];LEVELS.forEach(function(l,i){seq.push({i:i});BLOCKS.forEach(function(b){if(b.to===i)seq.push({b:b})})});
+  seq.forEach(function(e,k){var l=e.b?null:LEVELS[e.i];if(l&&l.region!==lastR){if(k)y+=22;regions.push({name:l.region,y:y-8});y+=46;lastR=l.region}e.p={x:xs[k%4],y:y+30};pts.push(e.p);y+=gapY});
   var H=y+10,d='M'+pts[0].x+' '+pts[0].y;for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],my=(a.y+b.y)/2;d+=' C'+a.x+' '+my+' '+b.x+' '+my+' '+b.x+' '+b.y}
   html+='<div class="road" style="height:'+H+'px"><svg class="path" viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="var(--maple-3)" stroke-width="14" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="var(--string)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>';
   regions.forEach(function(r){html+='<div class="region" style="top:'+r.y+'px"><span>'+r.name+'</span></div>'});
-  LEVELS.forEach(function(l,i){var u=unlocked(i),rec=S.levels[l.id],st=rec?rec.stars:0,isNext=i===ni;
-    html+='<button class="stop'+(u?'':' locked')+(isNext?' next':'')+'" style="left:'+pts[i].x+'%;top:'+pts[i].y+'px" '+(u?'data-go="level" data-arg="'+i+'"':'aria-disabled="true"')+' aria-label="'+esc(l.title)+(u?', '+st+' stars':', locked')+'">'+
+  seq.forEach(function(e){if(e.b){html+=checkStop(e.b,e.p);return}var i=e.i,l=LEVELS[i],u=unlocked(i),rec=S.levels[l.id],st=rec?rec.stars:0,isNext=i===ni;
+    html+='<button class="stop'+(u?'':' locked')+(isNext?' next':'')+'" style="left:'+e.p.x+'%;top:'+e.p.y+'px" '+(u?'data-go="level" data-arg="'+i+'"':'aria-disabled="true"')+' aria-label="'+esc(l.title)+(u?', '+st+' stars':', locked')+'">'+
       (isNext?rosie('happy','you'):'')+'<span class="stone">'+(u?(i+1):'<svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>')+'</span><span class="nm">'+esc(l.title)+'</span><span class="st">'+(u?starsRow(st):'')+'</span></button>'});
   html+='</div><div class="mapfoot"><p class="sub">Each stop takes about 2 minutes. Tap a glowing stone to play.</p>'+holdButton()+'</div>';
   screen.innerHTML=html;wireHold();
@@ -1226,12 +1242,51 @@ function wirePlayersPanel(){
     row.querySelector('[data-yes]').onclick=function(){if(act==='reset')resetPlayer(id);else removePlayer(id);refreshChips();showParent();
       $('#set-msg').textContent=act==='reset'?'Progress reset. Fresh start!':'Player removed.'}}})}
 
+/* ================= Mastery checks and songs ================= */
+var BACK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function checkStop(b,p){var ready=blockReady(b),passed=blockPassed(b),req=songReq(b),nm,ic,cls='stop check';
+  if(passed&&req){nm='♪ '+req.ask;ic='notes';cls+=' song'}else if(passed){nm='Pick your song!';ic='notes';cls+=' next song'}
+  else{nm='Mastery Check '+b.n;ic='trophy';if(ready)cls+=' next';else cls+=' locked'}
+  return '<button class="'+cls+'" style="left:'+p.x+'%;top:'+p.y+'px" data-go="'+(passed?'song':'check')+'" data-arg="'+(b.n-1)+'" aria-label="'+esc(nm)+'"><span class="stone"><svg width="52" height="52" viewBox="0 0 100 100" aria-hidden="true">'+icon(ic)+'</svg></span><span class="nm">'+esc(nm)+'</span><span class="st"></span></button>'}
+function startCheck(bi){var b=BLOCKS[+bi||0];if(!b){go('map');return}
+  if(!blockReady(b)){showCheckLocked(b);return}
+  var pool=[];blockLevels(b).forEach(function(l){(LEVEL_SKILLS[l.id]||[]).forEach(function(k){if(k!=='tap'&&pool.indexOf(k)<0)pool.push(k)})});
+  var order=shuffle(pool),items=[learn('Mastery Check '+b.n,'<p>Ten questions from stops '+(b.from+1)+' to '+(b.to+1)+'. Get <b>9 right on the first try</b> and you get to pick a song to learn on your viola!</p>','cheer')];
+  for(var i=0;i<10;i++)items.push(SKILL_BY[order[i%order.length]].gen());
+  runItems({title:'Mastery Check '+b.n,items:items,onDone:function(r){var pass=r.first>=9,rec=S.mastery[b.id]||{tries:0,best:0};
+    rec.tries++;rec.best=Math.max(rec.best,r.first);if(pass&&!rec.passed)rec.passed=today();S.mastery[b.id]=rec;markPlayed();
+    var got=[];if(pass){var st=award('m'+b.id);if(st)got.push(st)}got=got.concat(checkExtras());save();refreshChips();
+    showResult({title:pass?'You mastered it!':'So close!',stars:null,r:r,got:got,
+      msg:pass?'You really know stops '+(b.from+1)+' to '+(b.to+1)+'. Now the fun part: pick a song to learn!':'You need 9 of 10 on the first try. Practise the tricky ones, then try again. You can do this!',
+      buttons:pass?'<button class="btn go" data-go="song" data-arg="'+(b.n-1)+'">Pick my song!</button>':'<button class="btn go" data-go="check" data-arg="'+(b.n-1)+'">Try again</button><button class="btn" data-go="practice">Practice</button><button class="btn ghost" data-go="map">Map</button>'})}})}
+function showCheckLocked(b){
+  var h='<div class="playtop"><button class="back" data-go="map" aria-label="Back to map">'+BACK+'</button><div class="ttl">Mastery Check '+b.n+'</div></div><div class="stage fadein"><div class="guide">'+rosie('think')+'<div class="bubble"><p>Get <b>3 stars</b> on stops '+(b.from+1)+' to '+(b.to+1)+' to unlock this Mastery Check. Pass it and you get to pick a song to learn!</p></div></div><div class="skills">';
+  blockLevels(b).forEach(function(l,j){var i=b.from+j,u=unlocked(i),rec=S.levels[l.id],st=rec?rec.stars:0;
+    h+='<button class="skill"'+(u?' data-go="level" data-arg="'+i+'"':' disabled')+'><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--white)"/><circle cx="50" cy="50" r="40" fill="'+l.c+'"/>'+icon(l.icon)+'</svg><div><b>'+(i+1)+'. '+esc(l.title)+'</b><span class="st">'+(st===3?'Done! ':'')+starsRow(st)+'</span></div></button>'});
+  screen.innerHTML=h+'</div></div>'}
+function showSong(bi,editing){var b=BLOCKS[+bi||0];if(!b||!blockPassed(b)){go('map');return}
+  var req=songReq(b),h='<div class="playtop"><button class="back" data-go="map" aria-label="Back to map">'+BACK+'</button><div class="ttl">Your song</div></div><div class="stage fadein">';
+  if(!req||editing){h+='<div class="guide">'+rosie('cheer')+'<div class="bubble"><p>You mastered stops '+(b.from+1)+' to '+(b.to+1)+'! What song would you love to learn on your viola? Type its name, and who sings it if you know.</p></div></div>'+
+      '<div class="row"><label for="song-ask" class="sr">Song name</label><input type="text" id="song-ask" maxlength="80" autocomplete="off" placeholder="Song name (and who sings it)" value="'+esc(req?req.ask:'')+'" style="flex:1;min-width:220px;max-width:none;width:auto"><button class="btn go" id="song-send">Send to Rosie</button></div>'+
+      '<p class="sub">Rosie turns it into a lesson with a grown-up’s help. If she can’t use that exact song, she’ll pick one that sounds a lot like it.</p>'}
+  else h+='<div class="guide">'+rosie('happy')+'<div class="bubble"><p>Rosie is learning <b>“'+esc(req.ask)+'”</b> for you! Tell a grown-up you picked your song. It will appear right here on the road when it’s ready.</p></div></div>'+
+      '<div class="row"><button class="btn go" data-go="map">Back to the road</button><button class="btn ghost" id="song-change">Change my song</button></div>';
+  screen.innerHTML=h+'</div>';
+  var send=$('#song-send'),inp=$('#song-ask');
+  if(send){var fin=function(){var v=(inp.value||'').trim().slice(0,80);if(!v){inp.focus();return}
+      S.songs=(S.songs||[]).filter(function(x){return x.b!==b.id}).concat([{b:b.id,ask:v,date:today()}]);save();Snd.ensure();Snd.fanfare();confetti(2);showSong(bi)};
+    send.onclick=fin;inp.onkeydown=function(e){if(e.key==='Enter')fin()};try{inp.focus({preventScroll:true})}catch(e){}}
+  var ch=$('#song-change');if(ch)ch.onclick=function(){showSong(bi,true)}}
+
 /* ================= Parent corner ================= */
 function showParent(){var done=LEVELS.filter(function(l){return S.levels[l.id]&&S.levels[l.id].stars}).length;
   var h='<div class="playtop"><button class="back" data-go="map" aria-label="Back to map"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1 style="font-size:28px">Parent corner</h1></div>';
   h+='<div class="pgrid"><section class="panel"><h2 style="font-size:20px">Progress</h2><p>'+(S.name?esc(S.name)+' has':'Your violist has')+' finished <b>'+done+' of '+LEVELS.length+'</b> stops, with <b>'+totalStars()+' of '+LEVELS.length*3+'</b> stars and <b>'+Object.keys(S.stickers).length+'</b> stickers. Day streak: <b>'+streakNow()+'</b> (best '+(S.streak.best||0)+'). Daily challenges: '+(S.daily.count||0)+'. Practice rounds: '+(S.practiceRounds||0)+'.</p>';
   h+='<div class="tw"><table class="ptable"><thead><tr><th>Stop</th><th>Stars</th><th>Best</th><th>Plays</th></tr></thead><tbody>'+LEVELS.map(function(l,i){var r=S.levels[l.id];return '<tr><td>'+(i+1)+'. '+esc(l.title)+'</td><td>'+(r?r.stars:'–')+'</td><td>'+(r?r.best+'%':'–')+'</td><td>'+(r?r.plays:0)+'</td></tr>'}).join('')+'</tbody></table></div></section>';
   h+='<section class="panel"><h2 style="font-size:20px">Skills (first-try accuracy)</h2><div class="tw"><table class="ptable"><tbody>'+SKILLS.map(function(s){var st=S.stats[s.id];var p=st&&st.t?Math.round(100*st.r/st.t):null;return '<tr><td>'+s.name+'</td><td style="width:40%"><div class="bar"><i style="width:'+(p||0)+'%"></i></div></td><td>'+(p==null?'–':p+'% <small>('+st.r+'/'+st.t+')</small>')+'</td></tr>'}).join('')+'</tbody></table></div></section>';
+  h+='<section class="panel"><h2 style="font-size:20px">Mastery checks and songs</h2><div class="tw"><table class="ptable"><tbody>'+BLOCKS.map(function(b){var m=S.mastery&&S.mastery[b.id],q=songReq(b);
+      return '<tr><td>Check '+b.n+' (stops '+(b.from+1)+'–'+(b.to+1)+')</td><td>'+(m&&m.passed?'Passed '+m.passed:m?'Best '+m.best+'/10, '+m.tries+(m.tries===1?' try':' tries'):blockReady(b)?'Ready to take':'Not unlocked')+'</td><td>'+(q?'Song: <b>'+esc(q.ask)+'</b> <small>('+q.date+')</small>':'–')+'</td></tr>'}).join('')+'</tbody></table></div>'+
+    '<p class="sub">A check unlocks at 3 stars on all five of its stops and passes at 9 of 10 right on the first try. Then the player can ask for a song. To turn requests into song lessons, open Claude Code and say “add the Rosin Road song requests”. A copyrighted song gets swapped for a similar free tune.</p></section>';
   h+='<section class="panel"><h2 style="font-size:20px">Settings</h2><label class="switch" for="set-sound"><input type="checkbox" id="set-sound"'+(S.sound?' checked':'')+'> Sound on</label>'+
     '<label for="set-name" style="font-weight:700">Name for the player playing now</label><div class="row"><input type="text" id="set-name" maxlength="20" value="'+esc(S.name||'')+'"><button class="btn small" id="save-name">Save name</button></div>'+
     '<p class="sub" id="set-msg" aria-live="polite"></p></section>'+playersPanel();
