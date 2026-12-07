@@ -1304,7 +1304,9 @@ var Mic={available:false,stream:null,src:null,an:null,buf:null,raf:0,refused:fal
   Mic.available=ok;
   if(ok&&navigator.permissions&&navigator.permissions.query){try{navigator.permissions.query({name:'microphone'}).then(function(p){if(p.state==='denied')Mic.available=false}).catch(function(){})}catch(e){}}})();
 function micStop(){cancelAnimationFrame(Mic.raf);if(Mic.stream)Mic.stream.getTracks().forEach(function(t){t.stop()});if(Mic.src)try{Mic.src.disconnect()}catch(e){}Mic.stream=Mic.src=Mic.an=null}
-var HUNT=['D4','E4','F#4','G4','A4','B4','C#5','D5','G3','A3','B3','C4','C3','D3','E3','F3'];
+/* Note hunt asks only for notes taught in stops the player has finished. */
+var LEVEL_NOTES={L3:['C3','G3','D4','A4'],L9:['D4','E4','F#4','G4'],L10:['A4','B4','C#5','D5'],L11:['F4','C5'],L12:['C3','D3','E3','F3','G3','A3','B3','C4']};
+function huntPool(){var p=[];for(var id in LEVEL_NOTES)if(S.levels[id]&&S.levels[id].stars)LEVEL_NOTES[id].forEach(function(n){if(p.indexOf(n)<0)p.push(n)});return p}
 function showMic(){if(!Mic.available){go('practice');return}
   var h='<div class="playtop"><button class="back" data-go="practice" aria-label="Back to practice"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ttl">Play it on your viola!</div></div>'+
    '<div class="stage fadein"><div class="guide">'+rosie('happy')+'<div class="bubble"><p>Get your viola and bow. I’ll listen through the microphone and tell you what note you’re playing.</p></div></div>'+
@@ -1323,7 +1325,9 @@ function micUI(){var mode='tuner',target=null,held=0,lastT=0,found=0,hist=[];
       '<text x="-96" y="8" font-size="12" fill="var(--ink-2)" font-family="Atkinson Hyperlegible,sans-serif">low</text><text x="96" y="8" text-anchor="end" font-size="12" fill="var(--ink-2)" font-family="Atkinson Hyperlegible,sans-serif">high</text>'+
       (on?'<line x1="0" y1="0" x2="0" y2="-88" stroke="'+col+'" stroke-width="4" stroke-linecap="round" transform="rotate('+a+')"/>':'')+'<circle r="7" fill="var(--ink)"/></svg>'}
   function ring(p){var r=40,c=2*Math.PI*r;return '<svg class="holdring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--paper-2)" stroke-width="10"/><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--good)" stroke-width="10" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 50 50)" stroke-linecap="round"/></svg>'}
-  function newTarget(){var t;do{t=pick(HUNT)}while(t===target);target=t;held=0;var ff=RR.findFinger(t);
+  function newTarget(){var pool=huntPool();
+    if(!pool.length){target=null;$('#m-view').innerHTML='<div class="tuner"><p class="prompt" style="text-align:center">Note hunt unlocks soon!</p><p class="sub" style="text-align:center">Finish stop 3, <b>Four Open Strings</b>, and Rosie will ask you to play the notes you’ve learned. Until then, try the Tuner.</p></div>';return}
+    var t;do{t=pick(pool)}while(t===target&&pool.length>1);target=t;held=0;var ff=RR.findFinger(t);
     $('#m-view').innerHTML='<div class="tuner"><p class="prompt" style="text-align:center">Play this note and hold it</p><div class="visual" style="width:100%">'+staffSVG({notes:[{n:t,cls:'hl'}],gap:50})+'</div><p class="sub">Hint: '+ff.s+' string, '+RR.FNAME[ff.f]+' <button class="tag play" data-play="'+t+'">Hear it</button></p><div id="m-ring">'+ring(0)+'</div><p id="m-heard" class="sub">Listening…</p><p class="sub">Found: <b id="m-found">'+found+'</b></p><button class="btn small ghost" id="m-skip">Skip this note</button></div>';
     $('#m-skip').onclick=newTarget}
   function tunerView(){$('#m-view').innerHTML='<div class="tuner"><div class="note" id="m-note">–</div><div id="m-meter" style="width:100%;display:flex;justify-content:center">'+meter(0,false)+'</div><p id="m-msg" class="sub">Play an open string: C, G, D or A.</p><div class="factrow" id="m-str">'+RR.STRINGS.map(function(s){return '<span class="tag" data-s="'+s.open+'">'+s.id+' string</span>'}).join('')+'</div></div>'}
