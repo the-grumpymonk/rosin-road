@@ -85,7 +85,7 @@ button.chip:hover{border-color:var(--rosin)}
 .chip.stat{cursor:default}
 @media (max-width:520px){.chip .lbl{display:none}.chip{padding:0 10px}.brand b{font-size:21px}}
 
-main{flex:1;padding-block:18px 40px}
+main{flex:1;padding-block:18px 24px}
 
 /* ---- Buttons ---- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-family:var(--font-display);font-weight:800;font-size:19px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s, box-shadow .08s}
@@ -177,7 +177,7 @@ main{flex:1;padding-block:18px 40px}
 .playbtn{align-self:center}
 .learn{display:grid;gap:16px}
 .learn .art{display:flex;justify-content:center}
-.learn .art svg{max-width:100%;height:auto}
+.learn .art svg{max-width:100%;height:auto;max-height:max(300px,58vh);width:auto}
 .factrow{display:flex;flex-wrap:wrap;gap:8px}
 .tag{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:6px 10px;background:var(--paper-2);font-weight:700;font-size:15px;min-height:44px;border:0;cursor:pointer}
 .tag i{width:14px;height:14px;border-radius:3px;display:inline-block}
@@ -237,6 +237,9 @@ main{flex:1;padding-block:18px 40px}
 
 /* practice */
 .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+/* Practice: skill groups sit side by side in columns, so the page stays short */
+.sgroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 16px;align-items:start}
+.sgroups .skills{grid-template-columns:1fr}
 .skill{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:2.5px solid var(--ink);background:var(--card);cursor:pointer;min-height:72px;box-shadow:0 4px 0 var(--card-edge)}
 .skill svg{width:46px;height:46px;flex:none}
 .skill b{font-family:var(--font-display);font-size:18px;display:block;line-height:1.1}
@@ -296,6 +299,16 @@ input[type=text]{font:inherit;font-size:19px;min-height:48px;padding:0 12px;bord
 @keyframes wob{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti{display:none}}
+/* Short windows (a laptop screen): tighter lists so Practice and the sticker book fit without tiny text. */
+@media (max-height:820px){
+  .guide .rosie{width:64px;height:64px}
+  .skills{gap:8px;margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .skill{min-height:52px;padding:6px 10px;gap:10px}.skill svg{width:36px;height:36px}.skill b{font-size:16px}.skill span{font-size:13px}
+  .grp{margin-top:12px}
+  .book{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px}
+  .learn{gap:10px}.learn .art svg{max-height:max(200px,40vh)}
+  .stk-slot{padding:6px 4px;gap:3px}.stk-slot svg{width:56px;height:56px}.stk-slot span{font-size:12px;line-height:1.2}
+}
 </style>
 <!-- /head -->
 <div class="app" id="app">
@@ -970,6 +983,18 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-go]'
   var p=e.target.closest('[data-play]');if(p){Snd.note(p.getAttribute('data-play'),1.0)}
   var q=e.target.closest('[data-pluck]');if(q){Snd.pluck(RR.freq(q.getAttribute('data-pluck')))}});
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+/* Fit: every screen but the map shrinks (never grows) so it fits the window without scrolling. Re-runs when the screen changes or the window resizes. */
+var fitRaf=0;function fitSoon(){if(!fitRaf)fitRaf=requestAnimationFrame(fit)}
+function fit(){fitRaf=0;screen.style.zoom='';screen.style.maxWidth='';if(screen.querySelector('.road'))return;
+  var main=screen.parentNode,cs=getComputedStyle(main),band=document.querySelector('.band');
+  var avail=innerHeight-(band?band.offsetHeight:0)-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),availW=main.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  function z(){var need=screen.scrollHeight;return need>avail+1?Math.max(0.55,Math.floor(avail/need*100)/100):1}
+  var k=z();if(k<1&&screen.querySelector('.sgroups,.book')){/* list screens: use the width the shrink frees up, then measure again */
+    screen.style.maxWidth=Math.floor(Math.min(screen.offsetWidth/k,availW))+'px';k=z();screen.style.zoom=k;
+    if(screen.offsetWidth*k>availW)screen.style.maxWidth=Math.floor(availW/k)+'px'}
+  if(k<1)screen.style.zoom=k}
+new MutationObserver(fitSoon).observe(screen,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+addEventListener('resize',fitSoon);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSoon);
 
 /* ================= Map ================= */
 var GREET=['Ready to make some music?','Let’s rosin up and go!','Your viola missed you!','Every day a little better. That’s how musicians grow.','I saved you a spot on the road!'];
@@ -1157,9 +1182,9 @@ function showStickers(){var all=allStickers(),n=all.filter(function(s){return S.
 /* ================= Practice ================= */
 function showPractice(){var h='<div class="guide">'+rosie('happy')+'<div class="bubble"><h1 style="font-size:28px">Practice anything</h1><p>Pick a skill and play a quick round. No stars to lose, just practice.</p></div></div>';
   if(Mic.available)h+='<div class="skills"><button class="skill mic" data-go="mic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--white)"/><circle cx="50" cy="50" r="40" fill="var(--pernambuco)"/>'+icon('mic')+'</svg><div><b>Play it on your viola!</b><span>Tuner and note hunt with the microphone</span></div></button></div>';
-  var grp=null;SKILLS.forEach(function(s){if(s.grp!==grp){if(grp)h+='</div>';grp=s.grp;h+='<h2 class="grp">'+s.grp+'</h2><div class="skills">'}
+  var grp=null;h+='<div class="sgroups">';SKILLS.forEach(function(s){if(s.grp!==grp){if(grp)h+='</div></section>';grp=s.grp;h+='<section class="sgrp"><h2 class="grp">'+s.grp+'</h2><div class="skills">'}
     var st=S.stats[s.id];h+='<button class="skill" data-go="skill" data-arg="'+s.id+'"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--white)"/><circle cx="50" cy="50" r="40" fill="'+s.c+'"/>'+icon(s.icon)+'</svg><div><b>'+s.name+'</b><span>'+s.d+(st&&st.t?' · '+Math.round(100*st.r/st.t)+'% first try':'')+'</span></div></button>'});
-  screen.innerHTML=h+'</div>'}
+  screen.innerHTML=h+'</div></section></div>'}
 function startSkill(id){var s=SKILL_BY[id];if(!s){go('practice');return}var n=s.n||8,items=[];for(var i=0;i<n;i++)items.push(s.gen());
   runItems({title:s.name,items:items,back:'practice',onDone:function(r){S.practiceRounds=(S.practiceRounds||0)+1;markPlayed();var got=checkExtras();save();refreshChips();
     showResult({title:s.name,stars:null,r:r,got:got,msg:r.first===r.total?'Perfect round! Your teacher would be proud.':r.first>=r.total*0.6?'Nice practising! Each round makes it easier.':'Good work sticking with it. Practising the tricky stuff is how you get better.',
